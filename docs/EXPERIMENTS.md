@@ -633,3 +633,26 @@ For the report: rule-severe is a result about the synthetic scenario, not eviden
 the last speed helps in real incidents. The honest test of online adaptation is the real-event
 scenario (spec scenario 2, mined events).
 LearnedBlend is kept in the code but not used. Nothing from v1 changes.
+
+
+## Per-incident confidence intervals (2026-11-25)
+
+Question: are the test gains above noise? `scripts/incident_ci.py` recomputes disrupted MAE per
+incident from the saved replays. Disrupted means the affected sensors with target time in
+[onset, end + 12], averaged over 15/30/60 min. It then bootstraps the mean paired gain over static
+(20k resamples). Incidents are pooled over seeds 0-2: n = 65 at dur 9 and n = 62 at dur 24. Means
+agree with the table above to within 0.01 mph (per-incident averaging vs pooled).
+
+| variant | dur 9 gain [95% CI] | % incidents improved | dur 24 gain [95% CI] | % improved |
+|---|---|---|---|---|
+| naive | -3.367 [-3.943, -2.787] | 8 | -2.123 [-2.992, -1.246] | 23 |
+| head | +0.002 [-0.012, +0.015] | 58 | -0.002 [-0.056, +0.051] | 55 |
+| head-reset | -0.156 [-0.254, -0.072] | 20 | -0.046 [-0.208, +0.120] | 34 |
+| node-global (ours) | +0.195 [+0.127, +0.271] | 69 | +0.268 [+0.167, +0.410] | 82 |
+| node-safe | +0.157 [+0.059, +0.270] | 54 | +0.301 [+0.200, +0.414] | 76 |
+| node-strong | +0.183 [+0.057, +0.319] | 55 | +0.473 [+0.288, +0.684] | 63 |
+| rule-severe | +0.131 [+0.056, +0.223] | 43 | +0.859 [+0.582, +1.163] | 63 |
+
+Conclusion: the adapter's gain is small but clearly non-zero at both lengths, and it is the most
+consistent method (it improves the largest share of incidents). The head update is a true zero.
+Limitation: one trained checkpoint, so training variance is not in these intervals.
