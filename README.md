@@ -22,6 +22,26 @@ synthetic blockages of 5 adjacent sensors:
 | per-sensor output adapter (ours) | 0.19 mph better | 0.27 mph better | 0.004 mph worse |
 | severe-slowdown rule | 0.11 mph better | 0.85 mph better | 0.004 mph worse |
 
+Are these gains distinguishable from noise? Paired over incidents (65 at 45 min, 62 at 2 h, pooled
+over the three schedules), 95% bootstrap CI of the gain, from `scripts/incident_ci.py`:
+
+| method | 45 min blockages | 2 h blockages |
+|---|---|---|
+| per-sensor output adapter (ours) | +0.20 [+0.13, +0.27], better in 69% of incidents | +0.27 [+0.17, +0.41], better in 82% |
+| gradient steps on the output head | +0.00 [-0.01, +0.02] | -0.00 [-0.06, +0.05] |
+| severe-slowdown rule | +0.13 [+0.06, +0.22] | +0.86 [+0.58, +1.16] |
+| EWMA residual correction (external baseline, 3 lines, no detector) | +0.13 [+0.12, +0.15], better in 98% | +0.27 [+0.23, +0.32], better in 100% |
+
+**The adapter does not beat a trivial baseline.** A per-sensor exponentially weighted mean of the last
+1-step errors, added to the forecast (`EWMAResidual` in `src/adapt.py`, tuned on validation under the same
+normal-period constraint), matches it. Paired over incidents, adapter minus EWMA is +0.06 [-0.004, +0.13]
+on 45-minute blockages and -0.005 [-0.10, +0.12] on 2 h blockages, and EWMA costs less on the normal period
+(15 min MAE 2.664 vs 2.666, static 2.663). The learned, detector-triggered update buys nothing measurable
+over simple bias correction here.
+
+The CIs cover incident-to-incident variation for one trained checkpoint. They do not cover training
+variance.
+
 Most of the remaining error comes from forecasts issued before an incident starts or that cross
 the moment it clears, which no online method can know about. On real slowdowns in the data the
 static model already beats a "the slowdown persists" correction, so the rule's gains are specific
