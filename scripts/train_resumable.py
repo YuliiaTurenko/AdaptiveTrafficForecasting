@@ -32,6 +32,9 @@ ap.add_argument("--log", default=None)
 ap.add_argument("--prev_log", default=str(ROOT / "results" / "baseline_train.log"),
                 help="log of an earlier train.py run, used only when bootstrapping from its checkpoints")
 ap.add_argument("--device", default="cuda:0")
+ap.add_argument("--data_dir", default=str(ROOT / "data/METR-LA"), help="npz windows from generate_training_data.py")
+ap.add_argument("--adj", default=str(ROOT / "data/sensor_graph/adj_mx.pkl"))
+ap.add_argument("--nodes", type=int, default=207, help="207 for METR-LA, 325 for PEMS-BAY")
 ap.add_argument("--print_every", type=int, default=100)
 a = ap.parse_args()
 if a.log:
@@ -54,11 +57,11 @@ save.parent.mkdir(parents=True, exist_ok=True)
 state_file = save.with_name(save.name + "_state.pt")
 device = torch.device(a.device)
 
-_, _, adj = util.load_adj(str(ROOT / "data/sensor_graph/adj_mx.pkl"), "doubletransition")
-dl = util.load_dataset(str(ROOT / "data/METR-LA"), BATCH, BATCH, BATCH)
+_, _, adj = util.load_adj(a.adj, "doubletransition")
+dl = util.load_dataset(a.data_dir, BATCH, BATCH, BATCH)
 scaler = dl["scaler"]
 supports = [torch.tensor(i).to(device) for i in adj]
-engine = trainer(scaler, 2, 12, 207, NHID, DROPOUT, LR, WD, device, supports, True, True, None)
+engine = trainer(scaler, 2, 12, a.nodes, NHID, DROPOUT, LR, WD, device, supports, True, True, None)
 
 his_loss, start = [], 1
 if state_file.exists():
