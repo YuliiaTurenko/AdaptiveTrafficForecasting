@@ -1,0 +1,12 @@
+{"name":"EWMA-a0.1-d0.7","policy":"ewma","alpha":0.1,"decay":0.7,"dur":9}
+{"name":"EWMA-a0.1-d0.9","policy":"ewma","alpha":0.1,"decay":0.9,"dur":9}
+{"name":"EWMA-a0.3-d0.7","policy":"ewma","alpha":0.3,"decay":0.7,"dur":9}
+{"name":"EWMA-a0.3-d0.9","policy":"ewma","alpha":0.3,"decay":0.9,"dur":9}
+{"name":"EWMA-a0.6-d0.7","policy":"ewma","alpha":0.6,"decay":0.7,"dur":9}
+{"name":"EWMA-a0.6-d0.9","policy":"ewma","alpha":0.6,"decay":0.9,"dur":9}
+{"name":"EWMA-a0.1-d0.7","policy":"ewma","alpha":0.1,"decay":0.7,"dur":24}
+{"name":"EWMA-a0.1-d0.9","policy":"ewma","alpha":0.1,"decay":0.9,"dur":24}
+{"name":"EWMA-a0.3-d0.7","policy":"ewma","alpha":0.3,"decay":0.7,"dur":24}
+{"name":"EWMA-a0.3-d0.9","policy":"ewma","alpha":0.3,"decay":0.9,"dur":24}
+{"name":"EWMA-a0.6-d0.7","policy":"ewma","alpha":0.6,"decay":0.7,"dur":24}
+{"name":"EWMA-a0.6-d0.9","policy":"ewma","alpha":0.6,"decay":0.9,"dur":24}

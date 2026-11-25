@@ -1,0 +1,1 @@
+{"name":"ewma","policy":"ewma","alpha":0.1,"decay":0.7}

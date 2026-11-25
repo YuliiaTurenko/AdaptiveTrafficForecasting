@@ -25,7 +25,7 @@ import replay  # noqa: E402
 TAIL = 12  # same as run_experiments.TAIL
 COLS = {"15min": 1, "30min": 2, "60min": 3}  # columns of the saved preds
 STEP = {"15min": 2, "30min": 5, "60min": 11}  # index into the 12 targets
-VARIANTS = ["naive", "head", "head-reset", "node-global", "node-safe", "node-strong", "rule-severe"]
+VARIANTS = ["ewma", "naive", "head", "head-reset", "node-global", "node-safe", "node-strong", "rule-severe"]
 
 
 def per_incident_mae(preds, y, events, t0):
