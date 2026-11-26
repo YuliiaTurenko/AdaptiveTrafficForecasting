@@ -2,7 +2,7 @@
 
 Course project, Adaptive Data Processing (DE0297), Riga Technical University.
 
-A Graph WaveNet forecaster trained on METR-LA is run as if it were live, one 5-minute step at a
+A Graph WaveNet forecaster trained on METR-LA (and checked on PEMS-BAY) is run as if it were live, one 5-minute step at a
 time. A drift detector watches its own forecast errors, and when something like an accident
 throws the forecasts off, a small online update corrects them while the disruption is still
 going on, without retraining and without making normal periods worse.
@@ -41,6 +41,21 @@ over simple bias correction here.
 
 The CIs cover incident-to-incident variation for one trained checkpoint. They do not cover training
 variance.
+
+### Second dataset: PEMS-BAY
+
+The same training script on PEMS-BAY gives test MAE 1.30 / 1.64 / 1.95 mph at 15 / 30 / 60 min
+(Wu et al.: 1.30 / 1.63 / 1.95). With every detector and adapter setting copied from METR-LA and nothing
+retuned (`scripts/bay_check.py`), 108 incidents per length:
+
+| gain over static, mph, 95% CI | 45 min blockages | 2 h blockages |
+|---|---|---|
+| per-sensor output adapter (ours) | +0.028 [+0.014, +0.042] | +0.043 [+0.032, +0.054] |
+| EWMA residual correction | +0.042 [+0.033, +0.050] | +0.073 [+0.064, +0.082] |
+| adapter minus EWMA | -0.014 [-0.029, +0.000] | -0.030 [-0.042, -0.019] |
+
+Here EWMA is ahead of the adapter on 2 h blockages and level with it on 45 min ones, at the same
+normal-period cost (about 0.001 mph). Both gains are much smaller than on METR-LA.
 
 Most of the remaining error comes from forecasts issued before an incident starts or that cross
 the moment it clears, which no online method can know about. On real slowdowns in the data the
@@ -83,6 +98,10 @@ python scripts/train_resumable.py          # only to retrain: about 2 h on a lap
 python scripts/run_experiments.py          # all variants in results/test_variants.jsonl
 python scripts/plots.py
 ```
+
+PEMS-BAY: put `pems-bay.h5` and `adj_mx_bay.pkl` from the same sources under `data_bay/`, convert
+with `data.convert_for_pandas3(src, dst, group="speed")`, generate the windows into `data_bay/PEMS-BAY`,
+then `python scripts/bay_check.py` (the trained weights are in `checkpoints/bay_exp1_best_1.59.pth`).
 
 The `scripts/start_*.ps1` files start the long jobs in the background on Windows; each one can
 be run again after a shutdown and continues where it stopped.
