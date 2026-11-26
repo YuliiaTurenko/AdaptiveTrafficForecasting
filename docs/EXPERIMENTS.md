@@ -677,3 +677,29 @@ Conclusion: not distinguishable. The adapter's gain is what simple bias correcti
 EWMA is more consistent (it helps nearly every incident) and cheaper on the normal period. Supports
 hypothesis. The defensible contribution of this repo is the measurement (reproduction, E1 error
 bound, the E16 persistence references and this comparison), not the adapter.
+
+## Second dataset: PEMS-BAY, no tuning (2026-11-27)
+
+Question: do the METR-LA conclusions hold on another network? Graph WaveNet was trained on PEMS-BAY
+with the same script and flags (`scripts/train_resumable.py --nodes 325`, best validation epoch 93).
+Test MAE at 15 / 30 / 60 min: 1.30 / 1.64 / 1.95 mph. Wu et al. report 1.30 / 1.63 / 1.95.
+
+`scripts/bay_check.py` then reran static, EWMA and node-global with every setting copied from METR-LA
+(detector, adapter and EWMA parameters). Only the per-sensor error profile (training period) and the
+normal band (validation) were recomputed. Same synthetic blockages, 3 schedules, 108 incidents per
+length. PEMS-BAY is missing 2017-03-12 02:00-02:55 (DST), so the profile is shifted by 12 steps to
+match the detector's row-based time slot; validation and test are after the gap.
+
+| comparison (gain in mph, 95% CI) | 45 min | 2 h |
+|---|---|---|
+| EWMA vs static | +0.042 [+0.033, +0.050], 81 % | +0.073 [+0.064, +0.082], 92 % |
+| node-global vs static | +0.028 [+0.014, +0.042], 65 % | +0.043 [+0.032, +0.054], 80 % |
+| node-global vs EWMA | -0.014 [-0.029, +0.000], 47 % | -0.030 [-0.042, -0.019], 33 % |
+
+Normal-period 15-min MAE: static 1.271 / 1.251, EWMA 1.272 / 1.253, node-global 1.272 / 1.252.
+
+Conclusion: the reproduction holds on a second dataset. Both online methods still help, but by much
+less than on METR-LA, and the adapter leaves the 60-min horizon unchanged (max_horizon 6). EWMA is now better than the adapter on 2 h blockages and tied on 45 min.
+Supports the METR-LA conclusion: the learned, detector-triggered update adds nothing over simple bias
+correction. Settings were not retuned for BAY, which is deliberate (a fair transfer test) but means
+neither method is at its best here.
