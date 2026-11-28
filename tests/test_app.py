@@ -10,7 +10,8 @@ sys.path.insert(0, str(ROOT / "app"))
 pytest.importorskip("streamlit")
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
-PAGES = ["app/Home.py", "app/pages/1_Experiments.py"]
+PAGES = ["app/Home.py", "app/pages/1_Experiments.py", "app/pages/2_Error_sources.py",
+         "app/pages/3_Detector.py", "app/pages/4_Tuning.py", "app/pages/5_Incidents.py"]
 
 
 @pytest.mark.skipif(not (ROOT / "results" / "metrics.csv").exists(), reason="results/ not present")
