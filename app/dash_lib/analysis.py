@@ -101,3 +101,97 @@ def fmt_pm(mean, std, digits: int = 3, signed: bool = True) -> str:
 def lookup(summary: pd.DataFrame, dur: int, variant: str, col: str):
     r = summary[(summary["dur"] == dur) & (summary["variant"] == variant)]
     return float(r[col].iloc[0]) if len(r) else None
+
+
+# ---------------------------------------------------------------- detector / tuning / incidents
+import json  # noqa: E402
+import re  # noqa: E402
+
+from .config import AGG_LABELS, KIND_LABELS, SERIES_START, STEP_MINUTES  # noqa: E402
+
+
+def step_to_time(idx):
+    """Step index in the METR-LA series -> timestamp (5-minute steps from 2012-03-01)."""
+    return pd.Timestamp(SERIES_START) + pd.to_timedelta(np.asarray(idx) * STEP_MINUTES, unit="min")
+
+
+def _json(s) -> dict:
+    try:
+        v = json.loads(s)
+        return v if isinstance(v, dict) else {}
+    except Exception:
+        return {}
+
+
+def signal_label(norm, agg) -> str:
+    base = AGG_LABELS.get(agg, str(agg))
+    return f"{'z-scored' if bool(norm) else 'raw'} {base}"
+
+
+def calibration_frame(cal: pd.DataFrame) -> pd.DataFrame:
+    """Add readable columns: kind label, signal, threshold, delta, params text."""
+    out = cal.copy()
+    params = out["params"].map(_json)
+    out["threshold"] = params.map(lambda p: p.get("threshold", np.nan)).astype(float)
+    out["delta"] = params.map(lambda p: p.get("delta", np.nan)).astype(float)
+    out["params_text"] = params.map(lambda p: ", ".join(f"{k}={v}" for k, v in p.items()))
+    out["kind_label"] = out["kind"].map(lambda k: KIND_LABELS.get(k, k))
+    out["signal"] = [signal_label(n, a) for n, a in zip(out["norm"], out["agg"])]
+    out["config"] = out["kind_label"] + " · " + out["signal"] + " · " + out["params_text"]
+    return out
+
+
+def find_config(cal: pd.DataFrame, det: dict) -> pd.DataFrame:
+    """Rows of a calibration frame that match a saved detector.json."""
+    m = (cal["agg"] == det.get("agg")) & (cal["kind"] == det.get("kind")) & (cal["norm"] == bool(det.get("norm")))
+    for key in ("threshold", "delta"):
+        if key in det and key in cal.columns:
+            m &= np.isclose(cal[key].astype(float), float(det[key]), equal_nan=False)
+    return cal[m]
+
+
+def best_under_false_alarms(cal: pd.DataFrame, max_false_per_day: float, n: int = 10) -> pd.DataFrame:
+    d = cal[cal["false_per_day"] <= max_false_per_day]
+    return d.sort_values(["rate", "mean_delay"], ascending=[False, True]).head(n)
+
+
+def detection_summary(det: pd.DataFrame, dur: int) -> pd.DataFrame:
+    """Per-variant detection results on the test replay, pooled over seeds."""
+    d = det[det["dur"] == dur].copy()
+    d["_dw"] = d["mean_delay"].fillna(0) * d["detected"]
+    g = d.groupby("variant").agg(
+        events=("n_events", "sum"), detected=("detected", "sum"), delay_w=("_dw", "sum"),
+        events_ps=("n_events", "mean"), detected_ps=("detected", "mean"),
+        false_per_day=("false_per_day", "mean"), mean_ttr=("mean_ttr", "mean"),
+        updates_ps=("n_updates", "mean"), update_ms=("mean_update_ms", "mean"),
+        seeds=("seed", "nunique")).reset_index()
+    g["rate"] = g["detected"] / g["events"]
+    g["delay"] = np.where(g["detected"] > 0, g["delay_w"] / g["detected"].replace(0, np.nan), np.nan)
+    return _sorted(g.drop(columns="delay_w"), [])
+
+
+def tuning_frame(t: pd.DataFrame) -> pd.DataFrame:
+    """Add experiment stage (E0, E2b, ...) and a readable setup string."""
+    out = t.copy()
+    out["stage"] = out["name"].str.extract(r"^(E\d+[a-z]?)", expand=False).fillna(out["name"])
+    out["setup"] = out["config"].map(lambda s: ", ".join(f"{k}={v}" for k, v in _json(s).items()))
+    out["ok"] = out["ok"].astype(bool)
+    return out
+
+
+def best_by_stage(t: pd.DataFrame) -> pd.DataFrame:
+    """Best gain per experiment stage among runs that meet the normal-period limit."""
+    order = {s: i for i, s in enumerate(pd.unique(t["stage"]))}
+    ok = t[t["ok"]]
+    out = ok.groupby(["stage", "dur"], as_index=False)["dis_gain"].max()
+    out["_o"] = out["stage"].map(order)
+    return out.sort_values(["dur", "_o"]).drop(columns="_o").reset_index(drop=True)
+
+
+def incident_table(inc: pd.DataFrame) -> pd.DataFrame:
+    """Readable incident catalogue from incidents_seed*_dur*.csv rows."""
+    out = inc.copy()
+    out["onset_time"] = step_to_time(out["onset"])
+    out["end_time"] = step_to_time(out["end"])
+    out["minutes"] = out["duration"] * STEP_MINUTES
+    return out

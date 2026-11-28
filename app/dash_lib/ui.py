@@ -28,3 +28,10 @@ def missing_file(name: str) -> None:
     st.error(f"`results/{name}` was not found. Start the dashboard from the repository root "
              f"(`streamlit run app/Home.py`) and make sure `results/` is present.")
     st.stop()
+
+
+def show_image(path, caption=None) -> None:
+    try:
+        st.image(str(path), caption=caption, width="stretch")
+    except Exception:
+        st.image(str(path), caption=caption, use_container_width=True)
