@@ -1,0 +1,621 @@
+C:\Users\emirc\OneDrive\Desktop\Kariyer\repos\adaptive-traffic-forecasting\third_party\Graph-WaveNet\util.py:115: VisibleDeprecationWarning: dtype(): align should be passed as Python or NumPy boolean but got `align=0`. Did you mean to pass a tuple to create a subarray type? (Deprecated NumPy 2.4)
+  pickle_data = pickle.load(f)
+C:\Users\emirc\OneDrive\Desktop\Kariyer\repos\adaptive-traffic-forecasting\third_party\Graph-WaveNet\util.py:118: VisibleDeprecationWarning: dtype(): align should be passed as Python or NumPy boolean but got `align=0`. Did you mean to pass a tuple to create a subarray type? (Deprecated NumPy 2.4)
+  pickle_data = pickle.load(f, encoding='latin1')
+training epochs 1..100
+Iter: 000, Train Loss: 11.5065, Train MAPE: 0.2936, Train RMSE: 13.8383
+Iter: 100, Train Loss: 4.0999, Train MAPE: 0.1138, Train RMSE: 7.7202
+Iter: 200, Train Loss: 3.6607, Train MAPE: 0.0984, Train RMSE: 7.3672
+Iter: 300, Train Loss: 3.4865, Train MAPE: 0.0935, Train RMSE: 6.9623
+Epoch: 001, Inference Time: 3.7874 secs
+Epoch: 001, Train Loss: 4.0106, Train MAPE: 0.1135, Train RMSE: 7.7004, Valid Loss: 3.3469, Valid MAPE: 0.0943, Valid RMSE: 6.3598, Training Time: 64.0895/epoch
+Iter: 000, Train Loss: 3.6657, Train MAPE: 0.1018, Train RMSE: 7.2021
+Iter: 100, Train Loss: 3.7166, Train MAPE: 0.1042, Train RMSE: 7.2761
+Iter: 200, Train Loss: 3.5590, Train MAPE: 0.1007, Train RMSE: 7.1780
+Iter: 300, Train Loss: 3.2833, Train MAPE: 0.0835, Train RMSE: 6.4636
+Epoch: 002, Inference Time: 3.8025 secs
+Epoch: 002, Train Loss: 3.5579, Train MAPE: 0.1004, Train RMSE: 7.0699, Valid Loss: 3.2412, Valid MAPE: 0.0967, Valid RMSE: 6.0927, Training Time: 62.8309/epoch
+Iter: 000, Train Loss: 3.3625, Train MAPE: 0.0888, Train RMSE: 6.5745
+Iter: 100, Train Loss: 3.3110, Train MAPE: 0.0837, Train RMSE: 6.4970
+Iter: 200, Train Loss: 3.2040, Train MAPE: 0.0712, Train RMSE: 6.0320
+Iter: 300, Train Loss: 3.6624, Train MAPE: 0.1068, Train RMSE: 7.2577
+Epoch: 003, Inference Time: 3.8023 secs
+Epoch: 003, Train Loss: 3.4528, Train MAPE: 0.0964, Train RMSE: 6.8613, Valid Loss: 3.2007, Valid MAPE: 0.0895, Valid RMSE: 5.8886, Training Time: 62.5663/epoch
+Iter: 000, Train Loss: 3.5270, Train MAPE: 0.1054, Train RMSE: 6.9230
+Iter: 100, Train Loss: 3.4417, Train MAPE: 0.0994, Train RMSE: 7.0598
+Iter: 200, Train Loss: 3.2289, Train MAPE: 0.1001, Train RMSE: 6.5901
+Iter: 300, Train Loss: 3.5171, Train MAPE: 0.1016, Train RMSE: 7.2404
+Epoch: 004, Inference Time: 3.7988 secs
+Epoch: 004, Train Loss: 3.3865, Train MAPE: 0.0942, Train RMSE: 6.7281, Valid Loss: 3.0992, Valid MAPE: 0.0879, Valid RMSE: 5.8206, Training Time: 62.5838/epoch
+Iter: 000, Train Loss: 3.4281, Train MAPE: 0.1038, Train RMSE: 6.9853
+Iter: 100, Train Loss: 3.0496, Train MAPE: 0.0845, Train RMSE: 6.2025
+Iter: 200, Train Loss: 3.4439, Train MAPE: 0.0946, Train RMSE: 6.7821
+Iter: 300, Train Loss: 3.2259, Train MAPE: 0.0878, Train RMSE: 6.2497
+Epoch: 005, Inference Time: 3.8007 secs
+Epoch: 005, Train Loss: 3.3143, Train MAPE: 0.0921, Train RMSE: 6.5925, Valid Loss: 3.0402, Valid MAPE: 0.0846, Valid RMSE: 5.7359, Training Time: 62.6283/epoch
+Iter: 000, Train Loss: 3.3462, Train MAPE: 0.0865, Train RMSE: 6.6344
+Iter: 100, Train Loss: 3.1573, Train MAPE: 0.0851, Train RMSE: 6.3474
+Iter: 200, Train Loss: 3.2700, Train MAPE: 0.0937, Train RMSE: 6.5853
+Iter: 300, Train Loss: 2.9989, Train MAPE: 0.0788, Train RMSE: 6.0014
+Epoch: 006, Inference Time: 3.8055 secs
+Epoch: 006, Train Loss: 3.2658, Train MAPE: 0.0903, Train RMSE: 6.4806, Valid Loss: 3.1154, Valid MAPE: 0.0950, Valid RMSE: 5.8376, Training Time: 62.7582/epoch
+Iter: 000, Train Loss: 3.3575, Train MAPE: 0.0913, Train RMSE: 6.4519
+Iter: 100, Train Loss: 3.2399, Train MAPE: 0.0856, Train RMSE: 6.3101
+Iter: 200, Train Loss: 3.4974, Train MAPE: 0.1014, Train RMSE: 6.7448
+Iter: 300, Train Loss: 3.2752, Train MAPE: 0.0863, Train RMSE: 6.6061
+Epoch: 007, Inference Time: 3.8109 secs
+Epoch: 007, Train Loss: 3.2120, Train MAPE: 0.0885, Train RMSE: 6.3715, Valid Loss: 2.9794, Valid MAPE: 0.0884, Valid RMSE: 5.6427, Training Time: 62.7545/epoch
+Iter: 000, Train Loss: 3.0482, Train MAPE: 0.0868, Train RMSE: 6.1396
+Iter: 100, Train Loss: 3.1506, Train MAPE: 0.0930, Train RMSE: 6.2966
+Iter: 200, Train Loss: 3.0075, Train MAPE: 0.0767, Train RMSE: 5.7977
+Iter: 300, Train Loss: 3.2691, Train MAPE: 0.0922, Train RMSE: 6.7295
+Epoch: 008, Inference Time: 3.8137 secs
+Epoch: 008, Train Loss: 3.1685, Train MAPE: 0.0871, Train RMSE: 6.2885, Valid Loss: 2.9654, Valid MAPE: 0.0807, Valid RMSE: 5.6100, Training Time: 62.8963/epoch
+Iter: 000, Train Loss: 3.4036, Train MAPE: 0.0992, Train RMSE: 6.7642
+Iter: 100, Train Loss: 3.1191, Train MAPE: 0.0899, Train RMSE: 6.4277
+Iter: 200, Train Loss: 3.5011, Train MAPE: 0.1078, Train RMSE: 6.9194
+Iter: 300, Train Loss: 3.2855, Train MAPE: 0.0977, Train RMSE: 6.5920
+Epoch: 009, Inference Time: 3.8066 secs
+Epoch: 009, Train Loss: 3.1381, Train MAPE: 0.0862, Train RMSE: 6.2365, Valid Loss: 2.9216, Valid MAPE: 0.0828, Valid RMSE: 5.5282, Training Time: 62.8649/epoch
+Iter: 000, Train Loss: 3.1228, Train MAPE: 0.0860, Train RMSE: 6.1788
+Iter: 100, Train Loss: 3.1007, Train MAPE: 0.0800, Train RMSE: 6.0197
+Iter: 200, Train Loss: 3.2635, Train MAPE: 0.0974, Train RMSE: 6.4538
+Iter: 300, Train Loss: 3.0366, Train MAPE: 0.0807, Train RMSE: 6.0261
+Epoch: 010, Inference Time: 3.8200 secs
+Epoch: 010, Train Loss: 3.0994, Train MAPE: 0.0850, Train RMSE: 6.1749, Valid Loss: 2.9180, Valid MAPE: 0.0856, Valid RMSE: 5.5942, Training Time: 62.8523/epoch
+Iter: 000, Train Loss: 2.7458, Train MAPE: 0.0713, Train RMSE: 5.5735
+Iter: 100, Train Loss: 3.0330, Train MAPE: 0.0816, Train RMSE: 5.9966
+Iter: 200, Train Loss: 3.3781, Train MAPE: 0.0982, Train RMSE: 6.7109
+Iter: 300, Train Loss: 3.1259, Train MAPE: 0.0873, Train RMSE: 6.3233
+Epoch: 011, Inference Time: 3.8087 secs
+Epoch: 011, Train Loss: 3.0739, Train MAPE: 0.0842, Train RMSE: 6.1325, Valid Loss: 2.9060, Valid MAPE: 0.0834, Valid RMSE: 5.5657, Training Time: 62.9993/epoch
+Iter: 000, Train Loss: 3.4269, Train MAPE: 0.1004, Train RMSE: 6.6638
+Iter: 100, Train Loss: 3.3533, Train MAPE: 0.0980, Train RMSE: 6.6290
+Iter: 200, Train Loss: 3.2094, Train MAPE: 0.0902, Train RMSE: 6.4676
+Iter: 300, Train Loss: 3.0991, Train MAPE: 0.0816, Train RMSE: 6.2559
+Epoch: 012, Inference Time: 3.8138 secs
+Epoch: 012, Train Loss: 3.0587, Train MAPE: 0.0836, Train RMSE: 6.0999, Valid Loss: 2.9062, Valid MAPE: 0.0863, Valid RMSE: 5.5389, Training Time: 63.0843/epoch
+Iter: 000, Train Loss: 3.4503, Train MAPE: 0.1084, Train RMSE: 6.8753
+Iter: 100, Train Loss: 2.8899, Train MAPE: 0.0753, Train RMSE: 5.6432
+Iter: 200, Train Loss: 3.1793, Train MAPE: 0.0898, Train RMSE: 6.6048
+Iter: 300, Train Loss: 2.9985, Train MAPE: 0.0788, Train RMSE: 5.9474
+Epoch: 013, Inference Time: 3.8160 secs
+Epoch: 013, Train Loss: 3.0360, Train MAPE: 0.0829, Train RMSE: 6.0628, Valid Loss: 2.8488, Valid MAPE: 0.0801, Valid RMSE: 5.4259, Training Time: 62.9377/epoch
+Iter: 000, Train Loss: 2.7836, Train MAPE: 0.0693, Train RMSE: 5.4659
+Iter: 100, Train Loss: 2.9900, Train MAPE: 0.0862, Train RMSE: 6.1094
+Iter: 200, Train Loss: 3.3665, Train MAPE: 0.0917, Train RMSE: 6.4174
+Iter: 300, Train Loss: 2.8491, Train MAPE: 0.0776, Train RMSE: 5.8683
+Epoch: 014, Inference Time: 3.8103 secs
+Epoch: 014, Train Loss: 3.0202, Train MAPE: 0.0823, Train RMSE: 6.0313, Valid Loss: 2.8850, Valid MAPE: 0.0848, Valid RMSE: 5.5338, Training Time: 62.9185/epoch
+Iter: 000, Train Loss: 2.9299, Train MAPE: 0.0746, Train RMSE: 5.7631
+Iter: 100, Train Loss: 2.9496, Train MAPE: 0.0828, Train RMSE: 6.0567
+Iter: 200, Train Loss: 3.0819, Train MAPE: 0.0855, Train RMSE: 6.2786
+Iter: 300, Train Loss: 3.2696, Train MAPE: 0.0963, Train RMSE: 6.7694
+Epoch: 015, Inference Time: 3.8155 secs
+Epoch: 015, Train Loss: 3.0101, Train MAPE: 0.0820, Train RMSE: 6.0155, Valid Loss: 2.8402, Valid MAPE: 0.0782, Valid RMSE: 5.4069, Training Time: 62.9408/epoch
+Iter: 000, Train Loss: 3.4385, Train MAPE: 0.1015, Train RMSE: 6.7143
+Iter: 100, Train Loss: 2.9367, Train MAPE: 0.0874, Train RMSE: 6.1236
+Iter: 200, Train Loss: 2.9834, Train MAPE: 0.0813, Train RMSE: 5.9628
+Iter: 300, Train Loss: 2.9607, Train MAPE: 0.0831, Train RMSE: 6.0706
+Epoch: 016, Inference Time: 3.8125 secs
+Epoch: 016, Train Loss: 2.9959, Train MAPE: 0.0816, Train RMSE: 5.9960, Valid Loss: 2.8576, Valid MAPE: 0.0823, Valid RMSE: 5.4587, Training Time: 63.0032/epoch
+Iter: 000, Train Loss: 2.8020, Train MAPE: 0.0727, Train RMSE: 5.5591
+Iter: 100, Train Loss: 2.7855, Train MAPE: 0.0721, Train RMSE: 5.5779
+Iter: 200, Train Loss: 2.7182, Train MAPE: 0.0700, Train RMSE: 5.4001
+Iter: 300, Train Loss: 2.9880, Train MAPE: 0.0778, Train RMSE: 5.9363
+Epoch: 017, Inference Time: 3.8203 secs
+Epoch: 017, Train Loss: 2.9840, Train MAPE: 0.0813, Train RMSE: 5.9729, Valid Loss: 2.9743, Valid MAPE: 0.0915, Valid RMSE: 5.6620, Training Time: 62.9326/epoch
+Iter: 000, Train Loss: 3.0812, Train MAPE: 0.0857, Train RMSE: 6.0305
+Iter: 100, Train Loss: 2.8688, Train MAPE: 0.0731, Train RMSE: 5.7920
+Iter: 200, Train Loss: 3.2334, Train MAPE: 0.0981, Train RMSE: 6.8133
+Iter: 300, Train Loss: 2.8660, Train MAPE: 0.0716, Train RMSE: 5.5092
+Epoch: 018, Inference Time: 3.8236 secs
+Epoch: 018, Train Loss: 2.9785, Train MAPE: 0.0811, Train RMSE: 5.9634, Valid Loss: 2.7955, Valid MAPE: 0.0770, Valid RMSE: 5.3788, Training Time: 63.0115/epoch
+Iter: 000, Train Loss: 3.1056, Train MAPE: 0.0877, Train RMSE: 6.1203
+Iter: 100, Train Loss: 2.7542, Train MAPE: 0.0683, Train RMSE: 5.4469
+Iter: 200, Train Loss: 3.0786, Train MAPE: 0.0878, Train RMSE: 6.1191
+Iter: 300, Train Loss: 3.0929, Train MAPE: 0.0846, Train RMSE: 6.2571
+Epoch: 019, Inference Time: 3.8241 secs
+Epoch: 019, Train Loss: 2.9687, Train MAPE: 0.0807, Train RMSE: 5.9449, Valid Loss: 2.8231, Valid MAPE: 0.0816, Valid RMSE: 5.4341, Training Time: 62.9507/epoch
+Iter: 000, Train Loss: 2.9063, Train MAPE: 0.0821, Train RMSE: 6.1671
+Iter: 100, Train Loss: 2.9840, Train MAPE: 0.0802, Train RMSE: 5.9442
+Iter: 200, Train Loss: 3.1608, Train MAPE: 0.0927, Train RMSE: 6.3215
+Iter: 300, Train Loss: 3.1425, Train MAPE: 0.0896, Train RMSE: 6.1666
+Epoch: 020, Inference Time: 3.8315 secs
+Epoch: 020, Train Loss: 2.9570, Train MAPE: 0.0804, Train RMSE: 5.9237, Valid Loss: 2.7801, Valid MAPE: 0.0772, Valid RMSE: 5.3664, Training Time: 62.9512/epoch
+Iter: 000, Train Loss: 2.7643, Train MAPE: 0.0689, Train RMSE: 5.4377
+Iter: 100, Train Loss: 2.9160, Train MAPE: 0.0776, Train RMSE: 5.7998
+Iter: 200, Train Loss: 3.0027, Train MAPE: 0.0851, Train RMSE: 6.3973
+Iter: 300, Train Loss: 2.8368, Train MAPE: 0.0763, Train RMSE: 5.7725
+Epoch: 021, Inference Time: 3.8272 secs
+Epoch: 021, Train Loss: 2.9450, Train MAPE: 0.0799, Train RMSE: 5.8998, Valid Loss: 2.7966, Valid MAPE: 0.0785, Valid RMSE: 5.3902, Training Time: 62.9716/epoch
+Iter: 000, Train Loss: 2.6071, Train MAPE: 0.0666, Train RMSE: 5.4734
+Iter: 100, Train Loss: 2.8326, Train MAPE: 0.0703, Train RMSE: 5.7985
+Iter: 200, Train Loss: 2.9281, Train MAPE: 0.0761, Train RMSE: 5.9514
+Iter: 300, Train Loss: 3.0152, Train MAPE: 0.0791, Train RMSE: 5.8305
+Epoch: 022, Inference Time: 3.8233 secs
+Epoch: 022, Train Loss: 2.9414, Train MAPE: 0.0799, Train RMSE: 5.8962, Valid Loss: 2.8476, Valid MAPE: 0.0767, Valid RMSE: 5.4556, Training Time: 62.9908/epoch
+Iter: 000, Train Loss: 2.6897, Train MAPE: 0.0644, Train RMSE: 5.2794
+Iter: 100, Train Loss: 2.8490, Train MAPE: 0.0761, Train RMSE: 5.6461
+Iter: 200, Train Loss: 3.0383, Train MAPE: 0.0868, Train RMSE: 6.2353
+Iter: 300, Train Loss: 2.9106, Train MAPE: 0.0857, Train RMSE: 6.0614
+Epoch: 023, Inference Time: 3.8180 secs
+Epoch: 023, Train Loss: 2.9295, Train MAPE: 0.0794, Train RMSE: 5.8712, Valid Loss: 2.7778, Valid MAPE: 0.0769, Valid RMSE: 5.3552, Training Time: 63.0008/epoch
+Iter: 000, Train Loss: 2.8125, Train MAPE: 0.0714, Train RMSE: 5.4484
+Iter: 100, Train Loss: 3.0016, Train MAPE: 0.0805, Train RMSE: 5.9550
+Iter: 200, Train Loss: 2.8898, Train MAPE: 0.0805, Train RMSE: 5.8802
+Iter: 300, Train Loss: 2.7574, Train MAPE: 0.0712, Train RMSE: 5.4116
+Epoch: 024, Inference Time: 3.8248 secs
+Epoch: 024, Train Loss: 2.9260, Train MAPE: 0.0793, Train RMSE: 5.8646, Valid Loss: 2.7919, Valid MAPE: 0.0751, Valid RMSE: 5.4085, Training Time: 63.0397/epoch
+Iter: 000, Train Loss: 2.8208, Train MAPE: 0.0751, Train RMSE: 5.8060
+Iter: 100, Train Loss: 3.1520, Train MAPE: 0.0887, Train RMSE: 6.1672
+Iter: 200, Train Loss: 2.8804, Train MAPE: 0.0755, Train RMSE: 5.6073
+Iter: 300, Train Loss: 2.7586, Train MAPE: 0.0680, Train RMSE: 5.4853
+Epoch: 025, Inference Time: 3.8311 secs
+Epoch: 025, Train Loss: 2.9161, Train MAPE: 0.0790, Train RMSE: 5.8454, Valid Loss: 2.7772, Valid MAPE: 0.0788, Valid RMSE: 5.3525, Training Time: 63.0625/epoch
+Iter: 000, Train Loss: 2.6975, Train MAPE: 0.0714, Train RMSE: 5.4382
+Iter: 100, Train Loss: 2.9247, Train MAPE: 0.0750, Train RMSE: 5.8615
+Iter: 200, Train Loss: 2.7287, Train MAPE: 0.0686, Train RMSE: 5.5225
+Iter: 300, Train Loss: 2.9552, Train MAPE: 0.0798, Train RMSE: 5.8614
+Epoch: 026, Inference Time: 3.8194 secs
+Epoch: 026, Train Loss: 2.9128, Train MAPE: 0.0789, Train RMSE: 5.8384, Valid Loss: 2.7821, Valid MAPE: 0.0783, Valid RMSE: 5.3599, Training Time: 63.0858/epoch
+Iter: 000, Train Loss: 2.8988, Train MAPE: 0.0749, Train RMSE: 5.8456
+Iter: 100, Train Loss: 2.8565, Train MAPE: 0.0718, Train RMSE: 5.6717
+Iter: 200, Train Loss: 2.9600, Train MAPE: 0.0786, Train RMSE: 5.9383
+Iter: 300, Train Loss: 3.0979, Train MAPE: 0.0857, Train RMSE: 6.3270
+Epoch: 027, Inference Time: 3.8206 secs
+Epoch: 027, Train Loss: 2.9122, Train MAPE: 0.0789, Train RMSE: 5.8352, Valid Loss: 2.7870, Valid MAPE: 0.0807, Valid RMSE: 5.3610, Training Time: 63.0282/epoch
+Iter: 000, Train Loss: 2.8819, Train MAPE: 0.0805, Train RMSE: 5.8688
+Iter: 100, Train Loss: 2.8939, Train MAPE: 0.0864, Train RMSE: 5.8546
+Iter: 200, Train Loss: 2.7072, Train MAPE: 0.0629, Train RMSE: 5.1809
+Iter: 300, Train Loss: 2.9210, Train MAPE: 0.0779, Train RMSE: 5.6963
+Epoch: 028, Inference Time: 3.8160 secs
+Epoch: 028, Train Loss: 2.8942, Train MAPE: 0.0782, Train RMSE: 5.8006, Valid Loss: 2.8018, Valid MAPE: 0.0814, Valid RMSE: 5.4295, Training Time: 63.0443/epoch
+Iter: 000, Train Loss: 2.6097, Train MAPE: 0.0677, Train RMSE: 5.1477
+Iter: 100, Train Loss: 2.8880, Train MAPE: 0.0788, Train RMSE: 5.9828
+Iter: 200, Train Loss: 3.0030, Train MAPE: 0.0930, Train RMSE: 6.0766
+Iter: 300, Train Loss: 2.9943, Train MAPE: 0.0788, Train RMSE: 5.7343
+Epoch: 029, Inference Time: 3.8176 secs
+Epoch: 029, Train Loss: 2.8958, Train MAPE: 0.0783, Train RMSE: 5.8062, Valid Loss: 2.7853, Valid MAPE: 0.0761, Valid RMSE: 5.3857, Training Time: 62.9961/epoch
+Iter: 000, Train Loss: 2.6466, Train MAPE: 0.0663, Train RMSE: 5.3053
+Iter: 100, Train Loss: 2.8226, Train MAPE: 0.0728, Train RMSE: 5.5673
+Iter: 200, Train Loss: 3.0524, Train MAPE: 0.0851, Train RMSE: 6.2619
+Iter: 300, Train Loss: 2.9296, Train MAPE: 0.0847, Train RMSE: 5.8278
+Epoch: 030, Inference Time: 3.8162 secs
+Epoch: 030, Train Loss: 2.8907, Train MAPE: 0.0781, Train RMSE: 5.7963, Valid Loss: 2.8571, Valid MAPE: 0.0837, Valid RMSE: 5.4803, Training Time: 63.0506/epoch
+Iter: 000, Train Loss: 3.0427, Train MAPE: 0.0880, Train RMSE: 6.1224
+Iter: 100, Train Loss: 2.8232, Train MAPE: 0.0698, Train RMSE: 5.4697
+Iter: 200, Train Loss: 3.0154, Train MAPE: 0.0826, Train RMSE: 5.9475
+Iter: 300, Train Loss: 2.8523, Train MAPE: 0.0805, Train RMSE: 5.9094
+Epoch: 031, Inference Time: 3.8207 secs
+Epoch: 031, Train Loss: 2.8907, Train MAPE: 0.0781, Train RMSE: 5.7916, Valid Loss: 2.7954, Valid MAPE: 0.0785, Valid RMSE: 5.3730, Training Time: 63.0163/epoch
+Iter: 000, Train Loss: 2.8894, Train MAPE: 0.0734, Train RMSE: 5.7282
+Iter: 100, Train Loss: 2.9474, Train MAPE: 0.0847, Train RMSE: 6.1298
+Iter: 200, Train Loss: 3.1403, Train MAPE: 0.0955, Train RMSE: 6.6888
+Iter: 300, Train Loss: 2.9927, Train MAPE: 0.0856, Train RMSE: 6.2029
+Epoch: 032, Inference Time: 3.8361 secs
+Epoch: 032, Train Loss: 2.8901, Train MAPE: 0.0781, Train RMSE: 5.7870, Valid Loss: 2.7664, Valid MAPE: 0.0768, Valid RMSE: 5.3537, Training Time: 63.0695/epoch
+Iter: 000, Train Loss: 2.7619, Train MAPE: 0.0715, Train RMSE: 5.5613
+Iter: 100, Train Loss: 3.1051, Train MAPE: 0.0856, Train RMSE: 6.1646
+Iter: 200, Train Loss: 2.9150, Train MAPE: 0.0755, Train RMSE: 5.6490
+Iter: 300, Train Loss: 2.6756, Train MAPE: 0.0691, Train RMSE: 5.4248
+Epoch: 033, Inference Time: 3.8170 secs
+Epoch: 033, Train Loss: 2.8756, Train MAPE: 0.0776, Train RMSE: 5.7621, Valid Loss: 2.7799, Valid MAPE: 0.0808, Valid RMSE: 5.3770, Training Time: 63.0272/epoch
+Iter: 000, Train Loss: 2.9378, Train MAPE: 0.0841, Train RMSE: 5.8692
+Iter: 100, Train Loss: 2.8876, Train MAPE: 0.0764, Train RMSE: 5.9249
+Iter: 200, Train Loss: 2.9571, Train MAPE: 0.0795, Train RMSE: 5.9261
+Iter: 300, Train Loss: 3.3108, Train MAPE: 0.0999, Train RMSE: 6.8993
+Epoch: 034, Inference Time: 3.8241 secs
+Epoch: 034, Train Loss: 2.8717, Train MAPE: 0.0774, Train RMSE: 5.7529, Valid Loss: 2.7775, Valid MAPE: 0.0796, Valid RMSE: 5.3560, Training Time: 63.0332/epoch
+Iter: 000, Train Loss: 2.8405, Train MAPE: 0.0760, Train RMSE: 5.6459
+Iter: 100, Train Loss: 3.0812, Train MAPE: 0.0960, Train RMSE: 6.3920
+Iter: 200, Train Loss: 2.9689, Train MAPE: 0.0790, Train RMSE: 5.9474
+Iter: 300, Train Loss: 2.5967, Train MAPE: 0.0651, Train RMSE: 5.2252
+Epoch: 035, Inference Time: 3.8263 secs
+Epoch: 035, Train Loss: 2.8730, Train MAPE: 0.0775, Train RMSE: 5.7530, Valid Loss: 2.7792, Valid MAPE: 0.0771, Valid RMSE: 5.3864, Training Time: 63.1433/epoch
+Iter: 000, Train Loss: 2.6806, Train MAPE: 0.0666, Train RMSE: 5.4147
+Iter: 100, Train Loss: 2.6400, Train MAPE: 0.0728, Train RMSE: 5.3736
+Iter: 200, Train Loss: 2.7924, Train MAPE: 0.0729, Train RMSE: 5.4955
+Iter: 300, Train Loss: 2.7953, Train MAPE: 0.0733, Train RMSE: 5.6264
+Epoch: 036, Inference Time: 3.8243 secs
+Epoch: 036, Train Loss: 2.8659, Train MAPE: 0.0773, Train RMSE: 5.7376, Valid Loss: 2.7703, Valid MAPE: 0.0792, Valid RMSE: 5.3777, Training Time: 63.3479/epoch
+Iter: 000, Train Loss: 2.8690, Train MAPE: 0.0782, Train RMSE: 5.8123
+Iter: 100, Train Loss: 3.0723, Train MAPE: 0.0907, Train RMSE: 6.4635
+Iter: 200, Train Loss: 2.7554, Train MAPE: 0.0732, Train RMSE: 5.5899
+Iter: 300, Train Loss: 2.8406, Train MAPE: 0.0752, Train RMSE: 5.5424
+Epoch: 037, Inference Time: 3.8225 secs
+Epoch: 037, Train Loss: 2.8579, Train MAPE: 0.0770, Train RMSE: 5.7237, Valid Loss: 2.7514, Valid MAPE: 0.0757, Valid RMSE: 5.3230, Training Time: 63.1475/epoch
+Iter: 000, Train Loss: 2.9473, Train MAPE: 0.0821, Train RMSE: 5.8373
+Iter: 100, Train Loss: 2.5930, Train MAPE: 0.0664, Train RMSE: 5.1102
+Iter: 200, Train Loss: 2.8278, Train MAPE: 0.0836, Train RMSE: 5.6589
+Iter: 300, Train Loss: 2.9707, Train MAPE: 0.0825, Train RMSE: 6.2155
+Epoch: 038, Inference Time: 3.8143 secs
+Epoch: 038, Train Loss: 2.8595, Train MAPE: 0.0770, Train RMSE: 5.7227, Valid Loss: 2.8001, Valid MAPE: 0.0800, Valid RMSE: 5.4030, Training Time: 63.1520/epoch
+Iter: 000, Train Loss: 2.4723, Train MAPE: 0.0593, Train RMSE: 4.7991
+Iter: 100, Train Loss: 2.8558, Train MAPE: 0.0731, Train RMSE: 5.5322
+Iter: 200, Train Loss: 2.8295, Train MAPE: 0.0736, Train RMSE: 5.6610
+Iter: 300, Train Loss: 2.9656, Train MAPE: 0.0795, Train RMSE: 6.0007
+Epoch: 039, Inference Time: 3.8266 secs
+Epoch: 039, Train Loss: 2.8566, Train MAPE: 0.0768, Train RMSE: 5.7165, Valid Loss: 2.7875, Valid MAPE: 0.0818, Valid RMSE: 5.3964, Training Time: 63.0541/epoch
+Iter: 000, Train Loss: 2.8915, Train MAPE: 0.0749, Train RMSE: 5.5776
+Iter: 100, Train Loss: 3.1611, Train MAPE: 0.0885, Train RMSE: 6.4359
+Iter: 200, Train Loss: 2.7901, Train MAPE: 0.0752, Train RMSE: 5.8082
+Iter: 300, Train Loss: 2.8965, Train MAPE: 0.0756, Train RMSE: 5.8956
+Epoch: 040, Inference Time: 3.8290 secs
+Epoch: 040, Train Loss: 2.8475, Train MAPE: 0.0765, Train RMSE: 5.6997, Valid Loss: 2.7532, Valid MAPE: 0.0783, Valid RMSE: 5.3323, Training Time: 63.1149/epoch
+Iter: 000, Train Loss: 2.7995, Train MAPE: 0.0718, Train RMSE: 5.5063
+Iter: 100, Train Loss: 2.8209, Train MAPE: 0.0770, Train RMSE: 5.5853
+Iter: 200, Train Loss: 2.7027, Train MAPE: 0.0694, Train RMSE: 5.4409
+Iter: 300, Train Loss: 2.8113, Train MAPE: 0.0771, Train RMSE: 5.4989
+Epoch: 041, Inference Time: 3.8225 secs
+Epoch: 041, Train Loss: 2.8470, Train MAPE: 0.0766, Train RMSE: 5.7001, Valid Loss: 2.7700, Valid MAPE: 0.0792, Valid RMSE: 5.3189, Training Time: 63.0672/epoch
+Iter: 000, Train Loss: 2.7753, Train MAPE: 0.0752, Train RMSE: 5.4480
+Iter: 100, Train Loss: 3.0009, Train MAPE: 0.0902, Train RMSE: 6.0049
+Iter: 200, Train Loss: 3.0432, Train MAPE: 0.0846, Train RMSE: 6.0747
+Iter: 300, Train Loss: 2.9804, Train MAPE: 0.0819, Train RMSE: 5.8814
+Epoch: 042, Inference Time: 3.8203 secs
+Epoch: 042, Train Loss: 2.8459, Train MAPE: 0.0765, Train RMSE: 5.6937, Valid Loss: 2.8690, Valid MAPE: 0.0785, Valid RMSE: 5.5730, Training Time: 63.1160/epoch
+Iter: 000, Train Loss: 2.7598, Train MAPE: 0.0747, Train RMSE: 5.5548
+Iter: 100, Train Loss: 2.7113, Train MAPE: 0.0646, Train RMSE: 5.3332
+Iter: 200, Train Loss: 2.9981, Train MAPE: 0.0809, Train RMSE: 5.9300
+Iter: 300, Train Loss: 3.1308, Train MAPE: 0.0960, Train RMSE: 6.8080
+Epoch: 043, Inference Time: 3.8252 secs
+Epoch: 043, Train Loss: 2.8511, Train MAPE: 0.0766, Train RMSE: 5.6981, Valid Loss: 2.7858, Valid MAPE: 0.0797, Valid RMSE: 5.3904, Training Time: 63.0821/epoch
+Iter: 000, Train Loss: 2.9100, Train MAPE: 0.0783, Train RMSE: 5.7728
+Iter: 100, Train Loss: 2.7981, Train MAPE: 0.0793, Train RMSE: 5.7628
+Iter: 200, Train Loss: 2.7233, Train MAPE: 0.0693, Train RMSE: 5.3099
+Iter: 300, Train Loss: 2.7027, Train MAPE: 0.0701, Train RMSE: 5.4605
+Epoch: 044, Inference Time: 3.8244 secs
+Epoch: 044, Train Loss: 2.8376, Train MAPE: 0.0763, Train RMSE: 5.6818, Valid Loss: 2.7866, Valid MAPE: 0.0805, Valid RMSE: 5.3807, Training Time: 63.1115/epoch
+Iter: 000, Train Loss: 2.9645, Train MAPE: 0.0866, Train RMSE: 6.1241
+Iter: 100, Train Loss: 3.2452, Train MAPE: 0.1036, Train RMSE: 6.9227
+Iter: 200, Train Loss: 2.9209, Train MAPE: 0.0757, Train RMSE: 5.8734
+Iter: 300, Train Loss: 2.6510, Train MAPE: 0.0623, Train RMSE: 4.9520
+Epoch: 045, Inference Time: 3.8128 secs
+Epoch: 045, Train Loss: 2.8307, Train MAPE: 0.0760, Train RMSE: 5.6614, Valid Loss: 2.7625, Valid MAPE: 0.0749, Valid RMSE: 5.3658, Training Time: 63.0092/epoch
+Iter: 000, Train Loss: 2.8226, Train MAPE: 0.0722, Train RMSE: 5.5027
+Iter: 100, Train Loss: 2.7817, Train MAPE: 0.0755, Train RMSE: 5.5406
+Iter: 200, Train Loss: 2.9047, Train MAPE: 0.0782, Train RMSE: 5.7229
+Iter: 300, Train Loss: 3.0106, Train MAPE: 0.0849, Train RMSE: 6.0093
+Epoch: 046, Inference Time: 3.8314 secs
+Epoch: 046, Train Loss: 2.8373, Train MAPE: 0.0762, Train RMSE: 5.6759, Valid Loss: 2.7563, Valid MAPE: 0.0779, Valid RMSE: 5.3552, Training Time: 63.1266/epoch
+Iter: 000, Train Loss: 2.6850, Train MAPE: 0.0694, Train RMSE: 5.3827
+Iter: 100, Train Loss: 2.6222, Train MAPE: 0.0659, Train RMSE: 5.0716
+Iter: 200, Train Loss: 2.8637, Train MAPE: 0.0742, Train RMSE: 5.6208
+Iter: 300, Train Loss: 2.7908, Train MAPE: 0.0754, Train RMSE: 5.4342
+Epoch: 047, Inference Time: 3.8235 secs
+Epoch: 047, Train Loss: 2.8317, Train MAPE: 0.0760, Train RMSE: 5.6599, Valid Loss: 2.7878, Valid MAPE: 0.0806, Valid RMSE: 5.4384, Training Time: 63.0580/epoch
+Iter: 000, Train Loss: 2.8199, Train MAPE: 0.0773, Train RMSE: 5.8169
+Iter: 100, Train Loss: 2.7559, Train MAPE: 0.0692, Train RMSE: 5.4353
+Iter: 200, Train Loss: 2.9185, Train MAPE: 0.0791, Train RMSE: 6.0079
+Iter: 300, Train Loss: 2.8042, Train MAPE: 0.0745, Train RMSE: 5.4900
+Epoch: 048, Inference Time: 3.8121 secs
+Epoch: 048, Train Loss: 2.8327, Train MAPE: 0.0760, Train RMSE: 5.6642, Valid Loss: 2.7588, Valid MAPE: 0.0787, Valid RMSE: 5.3827, Training Time: 63.1463/epoch
+Iter: 000, Train Loss: 2.8406, Train MAPE: 0.0777, Train RMSE: 5.6455
+Iter: 100, Train Loss: 2.9038, Train MAPE: 0.0794, Train RMSE: 5.9760
+Iter: 200, Train Loss: 2.7542, Train MAPE: 0.0683, Train RMSE: 5.2843
+Iter: 300, Train Loss: 3.1006, Train MAPE: 0.0909, Train RMSE: 6.1330
+Epoch: 049, Inference Time: 3.8199 secs
+Epoch: 049, Train Loss: 2.8275, Train MAPE: 0.0758, Train RMSE: 5.6489, Valid Loss: 2.7928, Valid MAPE: 0.0815, Valid RMSE: 5.4387, Training Time: 63.0489/epoch
+Iter: 000, Train Loss: 2.7891, Train MAPE: 0.0764, Train RMSE: 5.6154
+Iter: 100, Train Loss: 2.9978, Train MAPE: 0.0874, Train RMSE: 6.1703
+Iter: 200, Train Loss: 2.7431, Train MAPE: 0.0729, Train RMSE: 5.5645
+Iter: 300, Train Loss: 3.0528, Train MAPE: 0.0799, Train RMSE: 6.0592
+Epoch: 050, Inference Time: 3.8248 secs
+Epoch: 050, Train Loss: 2.8221, Train MAPE: 0.0756, Train RMSE: 5.6405, Valid Loss: 2.7650, Valid MAPE: 0.0758, Valid RMSE: 5.3634, Training Time: 63.0909/epoch
+Iter: 000, Train Loss: 2.7204, Train MAPE: 0.0655, Train RMSE: 5.3679
+Iter: 100, Train Loss: 2.5754, Train MAPE: 0.0640, Train RMSE: 5.0388
+Iter: 200, Train Loss: 2.7458, Train MAPE: 0.0788, Train RMSE: 5.5848
+Iter: 300, Train Loss: 2.7326, Train MAPE: 0.0659, Train RMSE: 5.3854
+Epoch: 051, Inference Time: 3.8265 secs
+Epoch: 051, Train Loss: 2.8286, Train MAPE: 0.0758, Train RMSE: 5.6522, Valid Loss: 2.7647, Valid MAPE: 0.0793, Valid RMSE: 5.3370, Training Time: 63.0822/epoch
+Iter: 000, Train Loss: 2.8260, Train MAPE: 0.0733, Train RMSE: 5.4607
+Iter: 100, Train Loss: 2.9267, Train MAPE: 0.0772, Train RMSE: 5.9697
+Iter: 200, Train Loss: 2.5601, Train MAPE: 0.0614, Train RMSE: 5.0674
+Iter: 300, Train Loss: 2.9106, Train MAPE: 0.0791, Train RMSE: 5.6761
+Epoch: 052, Inference Time: 3.8300 secs
+Epoch: 052, Train Loss: 2.8182, Train MAPE: 0.0755, Train RMSE: 5.6314, Valid Loss: 2.7627, Valid MAPE: 0.0760, Valid RMSE: 5.3608, Training Time: 63.1354/epoch
+Iter: 000, Train Loss: 2.9869, Train MAPE: 0.0833, Train RMSE: 6.0455
+Iter: 100, Train Loss: 2.7859, Train MAPE: 0.0670, Train RMSE: 5.2489
+Iter: 200, Train Loss: 2.7837, Train MAPE: 0.0757, Train RMSE: 5.5819
+Iter: 300, Train Loss: 2.7996, Train MAPE: 0.0732, Train RMSE: 5.5959
+Epoch: 053, Inference Time: 3.8303 secs
+Epoch: 053, Train Loss: 2.8141, Train MAPE: 0.0753, Train RMSE: 5.6220, Valid Loss: 2.7511, Valid MAPE: 0.0770, Valid RMSE: 5.3300, Training Time: 63.0500/epoch
+Iter: 000, Train Loss: 2.7992, Train MAPE: 0.0743, Train RMSE: 5.6687
+Iter: 100, Train Loss: 2.7961, Train MAPE: 0.0785, Train RMSE: 5.6780
+Iter: 200, Train Loss: 2.7595, Train MAPE: 0.0709, Train RMSE: 5.4533
+Iter: 300, Train Loss: 2.7350, Train MAPE: 0.0688, Train RMSE: 5.2812
+Epoch: 054, Inference Time: 3.8242 secs
+Epoch: 054, Train Loss: 2.8127, Train MAPE: 0.0753, Train RMSE: 5.6196, Valid Loss: 2.7578, Valid MAPE: 0.0783, Valid RMSE: 5.3084, Training Time: 63.1939/epoch
+Iter: 000, Train Loss: 2.7036, Train MAPE: 0.0707, Train RMSE: 5.2737
+Iter: 100, Train Loss: 3.2109, Train MAPE: 0.0951, Train RMSE: 6.5282
+Iter: 200, Train Loss: 2.8440, Train MAPE: 0.0720, Train RMSE: 5.5031
+Iter: 300, Train Loss: 2.6525, Train MAPE: 0.0652, Train RMSE: 5.2355
+Epoch: 055, Inference Time: 3.8223 secs
+Epoch: 055, Train Loss: 2.8099, Train MAPE: 0.0752, Train RMSE: 5.6111, Valid Loss: 2.7501, Valid MAPE: 0.0753, Valid RMSE: 5.3566, Training Time: 63.0165/epoch
+Iter: 000, Train Loss: 2.7040, Train MAPE: 0.0698, Train RMSE: 5.3445
+Iter: 100, Train Loss: 2.7474, Train MAPE: 0.0725, Train RMSE: 5.4614
+Iter: 200, Train Loss: 3.0604, Train MAPE: 0.0788, Train RMSE: 6.2241
+Iter: 300, Train Loss: 2.8822, Train MAPE: 0.0808, Train RMSE: 5.8657
+Epoch: 056, Inference Time: 3.8247 secs
+Epoch: 056, Train Loss: 2.8121, Train MAPE: 0.0753, Train RMSE: 5.6160, Valid Loss: 2.7477, Valid MAPE: 0.0759, Valid RMSE: 5.3431, Training Time: 63.0897/epoch
+Iter: 000, Train Loss: 2.8833, Train MAPE: 0.0719, Train RMSE: 5.6835
+Iter: 100, Train Loss: 2.9822, Train MAPE: 0.0810, Train RMSE: 5.9513
+Iter: 200, Train Loss: 2.9866, Train MAPE: 0.0832, Train RMSE: 6.2558
+Iter: 300, Train Loss: 2.7682, Train MAPE: 0.0704, Train RMSE: 5.2649
+Epoch: 057, Inference Time: 3.8310 secs
+Epoch: 057, Train Loss: 2.8057, Train MAPE: 0.0750, Train RMSE: 5.6002, Valid Loss: 2.7797, Valid MAPE: 0.0776, Valid RMSE: 5.3861, Training Time: 63.0580/epoch
+Iter: 000, Train Loss: 3.0128, Train MAPE: 0.0857, Train RMSE: 6.1591
+Iter: 100, Train Loss: 2.7832, Train MAPE: 0.0719, Train RMSE: 5.3544
+Iter: 200, Train Loss: 2.8939, Train MAPE: 0.0773, Train RMSE: 5.5681
+Iter: 300, Train Loss: 2.7974, Train MAPE: 0.0784, Train RMSE: 5.5323
+Epoch: 058, Inference Time: 3.8208 secs
+Epoch: 058, Train Loss: 2.8077, Train MAPE: 0.0751, Train RMSE: 5.6027, Valid Loss: 2.7713, Valid MAPE: 0.0791, Valid RMSE: 5.3528, Training Time: 63.1291/epoch
+Iter: 000, Train Loss: 2.9527, Train MAPE: 0.0782, Train RMSE: 5.7224
+Iter: 100, Train Loss: 2.6284, Train MAPE: 0.0621, Train RMSE: 5.1983
+Iter: 200, Train Loss: 2.9270, Train MAPE: 0.0802, Train RMSE: 5.9196
+Iter: 300, Train Loss: 2.5648, Train MAPE: 0.0649, Train RMSE: 5.0028
+Epoch: 059, Inference Time: 3.8235 secs
+Epoch: 059, Train Loss: 2.8085, Train MAPE: 0.0751, Train RMSE: 5.6063, Valid Loss: 2.7567, Valid MAPE: 0.0770, Valid RMSE: 5.3669, Training Time: 63.0626/epoch
+Iter: 000, Train Loss: 2.7275, Train MAPE: 0.0717, Train RMSE: 5.3806
+Iter: 100, Train Loss: 2.6405, Train MAPE: 0.0656, Train RMSE: 5.1153
+Iter: 200, Train Loss: 2.7056, Train MAPE: 0.0716, Train RMSE: 5.4372
+Iter: 300, Train Loss: 2.7058, Train MAPE: 0.0691, Train RMSE: 5.2331
+Epoch: 060, Inference Time: 3.8171 secs
+Epoch: 060, Train Loss: 2.8060, Train MAPE: 0.0750, Train RMSE: 5.6004, Valid Loss: 2.7642, Valid MAPE: 0.0786, Valid RMSE: 5.3917, Training Time: 63.0721/epoch
+Iter: 000, Train Loss: 2.6398, Train MAPE: 0.0725, Train RMSE: 5.3227
+Iter: 100, Train Loss: 2.6563, Train MAPE: 0.0666, Train RMSE: 5.1825
+Iter: 200, Train Loss: 2.7071, Train MAPE: 0.0679, Train RMSE: 5.0925
+Iter: 300, Train Loss: 2.9961, Train MAPE: 0.0829, Train RMSE: 5.8477
+Epoch: 061, Inference Time: 3.8281 secs
+Epoch: 061, Train Loss: 2.8000, Train MAPE: 0.0748, Train RMSE: 5.5877, Valid Loss: 2.7757, Valid MAPE: 0.0768, Valid RMSE: 5.4112, Training Time: 63.1343/epoch
+Iter: 000, Train Loss: 2.6123, Train MAPE: 0.0674, Train RMSE: 5.2781
+Iter: 100, Train Loss: 2.8994, Train MAPE: 0.0842, Train RMSE: 5.8386
+Iter: 200, Train Loss: 2.9689, Train MAPE: 0.0783, Train RMSE: 5.8502
+Iter: 300, Train Loss: 2.9525, Train MAPE: 0.0840, Train RMSE: 6.0240
+Epoch: 062, Inference Time: 3.8182 secs
+Epoch: 062, Train Loss: 2.7940, Train MAPE: 0.0746, Train RMSE: 5.5748, Valid Loss: 2.7499, Valid MAPE: 0.0772, Valid RMSE: 5.3448, Training Time: 63.1357/epoch
+Iter: 000, Train Loss: 2.6550, Train MAPE: 0.0709, Train RMSE: 5.3853
+Iter: 100, Train Loss: 2.7323, Train MAPE: 0.0661, Train RMSE: 5.2411
+Iter: 200, Train Loss: 2.7973, Train MAPE: 0.0769, Train RMSE: 5.7023
+Iter: 300, Train Loss: 2.8039, Train MAPE: 0.0792, Train RMSE: 5.7348
+Epoch: 063, Inference Time: 3.8241 secs
+Epoch: 063, Train Loss: 2.8000, Train MAPE: 0.0748, Train RMSE: 5.5888, Valid Loss: 2.7919, Valid MAPE: 0.0805, Valid RMSE: 5.3984, Training Time: 63.0849/epoch
+Iter: 000, Train Loss: 2.7893, Train MAPE: 0.0731, Train RMSE: 5.4321
+Iter: 100, Train Loss: 2.6941, Train MAPE: 0.0702, Train RMSE: 5.3540
+Iter: 200, Train Loss: 2.8947, Train MAPE: 0.0767, Train RMSE: 5.8243
+Iter: 300, Train Loss: 2.6096, Train MAPE: 0.0704, Train RMSE: 5.3430
+Epoch: 064, Inference Time: 3.8198 secs
+Epoch: 064, Train Loss: 2.7937, Train MAPE: 0.0746, Train RMSE: 5.5732, Valid Loss: 2.7394, Valid MAPE: 0.0773, Valid RMSE: 5.2981, Training Time: 63.1534/epoch
+Iter: 000, Train Loss: 2.5603, Train MAPE: 0.0620, Train RMSE: 4.9522
+Iter: 100, Train Loss: 2.8664, Train MAPE: 0.0757, Train RMSE: 5.6378
+Iter: 200, Train Loss: 2.7120, Train MAPE: 0.0674, Train RMSE: 5.0699
+Iter: 300, Train Loss: 2.8197, Train MAPE: 0.0782, Train RMSE: 5.6479
+Epoch: 065, Inference Time: 3.8198 secs
+Epoch: 065, Train Loss: 2.7919, Train MAPE: 0.0745, Train RMSE: 5.5656, Valid Loss: 2.7794, Valid MAPE: 0.0804, Valid RMSE: 5.4010, Training Time: 63.1106/epoch
+Iter: 000, Train Loss: 2.6498, Train MAPE: 0.0678, Train RMSE: 5.0522
+Iter: 100, Train Loss: 2.9675, Train MAPE: 0.0866, Train RMSE: 6.0489
+Iter: 200, Train Loss: 2.7259, Train MAPE: 0.0674, Train RMSE: 5.4520
+Iter: 300, Train Loss: 2.6940, Train MAPE: 0.0678, Train RMSE: 5.2137
+Epoch: 066, Inference Time: 3.8156 secs
+Epoch: 066, Train Loss: 2.7956, Train MAPE: 0.0747, Train RMSE: 5.5790, Valid Loss: 2.7631, Valid MAPE: 0.0777, Valid RMSE: 5.3635, Training Time: 63.1187/epoch
+Iter: 000, Train Loss: 2.8825, Train MAPE: 0.0756, Train RMSE: 5.7298
+Iter: 100, Train Loss: 2.8109, Train MAPE: 0.0754, Train RMSE: 5.6725
+Iter: 200, Train Loss: 2.9435, Train MAPE: 0.0875, Train RMSE: 6.0064
+Iter: 300, Train Loss: 2.5247, Train MAPE: 0.0561, Train RMSE: 4.8740
+Epoch: 067, Inference Time: 3.8138 secs
+Epoch: 067, Train Loss: 2.7860, Train MAPE: 0.0743, Train RMSE: 5.5554, Valid Loss: 2.7902, Valid MAPE: 0.0798, Valid RMSE: 5.4003, Training Time: 63.0397/epoch
+Iter: 000, Train Loss: 2.8170, Train MAPE: 0.0756, Train RMSE: 5.5718
+Iter: 100, Train Loss: 2.8621, Train MAPE: 0.0779, Train RMSE: 5.7426
+Iter: 200, Train Loss: 3.0076, Train MAPE: 0.0928, Train RMSE: 6.0895
+Iter: 300, Train Loss: 2.8712, Train MAPE: 0.0714, Train RMSE: 5.6486
+Epoch: 068, Inference Time: 3.8280 secs
+Epoch: 068, Train Loss: 2.7887, Train MAPE: 0.0744, Train RMSE: 5.5623, Valid Loss: 2.7710, Valid MAPE: 0.0798, Valid RMSE: 5.4141, Training Time: 63.1466/epoch
+Iter: 000, Train Loss: 3.0682, Train MAPE: 0.0890, Train RMSE: 6.1991
+Iter: 100, Train Loss: 2.8360, Train MAPE: 0.0774, Train RMSE: 5.6839
+Iter: 200, Train Loss: 2.8017, Train MAPE: 0.0774, Train RMSE: 5.7577
+Iter: 300, Train Loss: 2.8510, Train MAPE: 0.0764, Train RMSE: 5.6083
+Epoch: 069, Inference Time: 3.8222 secs
+Epoch: 069, Train Loss: 2.7864, Train MAPE: 0.0743, Train RMSE: 5.5534, Valid Loss: 2.7785, Valid MAPE: 0.0808, Valid RMSE: 5.4029, Training Time: 63.1045/epoch
+Iter: 000, Train Loss: 2.6842, Train MAPE: 0.0698, Train RMSE: 5.3362
+Iter: 100, Train Loss: 2.9249, Train MAPE: 0.0795, Train RMSE: 5.6275
+Iter: 200, Train Loss: 2.6359, Train MAPE: 0.0713, Train RMSE: 5.1583
+Iter: 300, Train Loss: 2.7107, Train MAPE: 0.0767, Train RMSE: 5.5682
+Epoch: 070, Inference Time: 3.8323 secs
+Epoch: 070, Train Loss: 2.7845, Train MAPE: 0.0742, Train RMSE: 5.5474, Valid Loss: 2.7649, Valid MAPE: 0.0751, Valid RMSE: 5.3709, Training Time: 63.0932/epoch
+Iter: 000, Train Loss: 2.9435, Train MAPE: 0.0792, Train RMSE: 5.7552
+Iter: 100, Train Loss: 2.6478, Train MAPE: 0.0681, Train RMSE: 5.1791
+Iter: 200, Train Loss: 2.7237, Train MAPE: 0.0680, Train RMSE: 5.3513
+Iter: 300, Train Loss: 2.5445, Train MAPE: 0.0650, Train RMSE: 5.2236
+Epoch: 071, Inference Time: 3.8293 secs
+Epoch: 071, Train Loss: 2.7779, Train MAPE: 0.0740, Train RMSE: 5.5387, Valid Loss: 2.8127, Valid MAPE: 0.0829, Valid RMSE: 5.4792, Training Time: 63.0364/epoch
+Iter: 000, Train Loss: 2.6936, Train MAPE: 0.0701, Train RMSE: 5.3614
+Iter: 100, Train Loss: 2.9033, Train MAPE: 0.0735, Train RMSE: 5.7521
+Iter: 200, Train Loss: 2.9605, Train MAPE: 0.0843, Train RMSE: 5.8380
+Iter: 300, Train Loss: 2.4591, Train MAPE: 0.0588, Train RMSE: 4.8602
+Epoch: 072, Inference Time: 3.8322 secs
+Epoch: 072, Train Loss: 2.7866, Train MAPE: 0.0744, Train RMSE: 5.5505, Valid Loss: 2.7795, Valid MAPE: 0.0777, Valid RMSE: 5.4075, Training Time: 63.0781/epoch
+Iter: 000, Train Loss: 2.7076, Train MAPE: 0.0688, Train RMSE: 5.1924
+Iter: 100, Train Loss: 2.7871, Train MAPE: 0.0757, Train RMSE: 5.7015
+Iter: 200, Train Loss: 2.6606, Train MAPE: 0.0653, Train RMSE: 5.1317
+Iter: 300, Train Loss: 2.6592, Train MAPE: 0.0721, Train RMSE: 5.3190
+Epoch: 073, Inference Time: 3.8221 secs
+Epoch: 073, Train Loss: 2.7817, Train MAPE: 0.0741, Train RMSE: 5.5398, Valid Loss: 2.7897, Valid MAPE: 0.0782, Valid RMSE: 5.4531, Training Time: 63.0434/epoch
+Iter: 000, Train Loss: 2.7088, Train MAPE: 0.0687, Train RMSE: 5.3980
+Iter: 100, Train Loss: 3.0119, Train MAPE: 0.0826, Train RMSE: 5.9035
+Iter: 200, Train Loss: 2.7628, Train MAPE: 0.0774, Train RMSE: 5.5569
+Iter: 300, Train Loss: 2.7174, Train MAPE: 0.0737, Train RMSE: 5.2331
+Epoch: 074, Inference Time: 3.8277 secs
+Epoch: 074, Train Loss: 2.7805, Train MAPE: 0.0740, Train RMSE: 5.5388, Valid Loss: 2.7318, Valid MAPE: 0.0757, Valid RMSE: 5.3214, Training Time: 63.1293/epoch
+Iter: 000, Train Loss: 2.7048, Train MAPE: 0.0709, Train RMSE: 5.5178
+Iter: 100, Train Loss: 2.7042, Train MAPE: 0.0770, Train RMSE: 5.5768
+Iter: 200, Train Loss: 2.7857, Train MAPE: 0.0714, Train RMSE: 5.4241
+Iter: 300, Train Loss: 2.9370, Train MAPE: 0.0863, Train RMSE: 6.0120
+Epoch: 075, Inference Time: 3.8201 secs
+Epoch: 075, Train Loss: 2.7803, Train MAPE: 0.0740, Train RMSE: 5.5373, Valid Loss: 2.7432, Valid MAPE: 0.0781, Valid RMSE: 5.3398, Training Time: 63.0081/epoch
+Iter: 000, Train Loss: 3.0748, Train MAPE: 0.0976, Train RMSE: 6.3216
+Iter: 100, Train Loss: 2.8139, Train MAPE: 0.0706, Train RMSE: 5.3917
+Iter: 200, Train Loss: 2.8291, Train MAPE: 0.0807, Train RMSE: 5.6874
+Iter: 300, Train Loss: 2.6637, Train MAPE: 0.0748, Train RMSE: 5.4957
+Epoch: 076, Inference Time: 3.8151 secs
+Epoch: 076, Train Loss: 2.7769, Train MAPE: 0.0740, Train RMSE: 5.5271, Valid Loss: 2.7658, Valid MAPE: 0.0806, Valid RMSE: 5.3926, Training Time: 63.0467/epoch
+Iter: 000, Train Loss: 2.9410, Train MAPE: 0.0887, Train RMSE: 6.1924
+Iter: 100, Train Loss: 2.8024, Train MAPE: 0.0815, Train RMSE: 5.8161
+Iter: 200, Train Loss: 2.7028, Train MAPE: 0.0688, Train RMSE: 5.5507
+Iter: 300, Train Loss: 2.7113, Train MAPE: 0.0722, Train RMSE: 5.4537
+Epoch: 077, Inference Time: 3.8219 secs
+Epoch: 077, Train Loss: 2.7741, Train MAPE: 0.0739, Train RMSE: 5.5250, Valid Loss: 2.7618, Valid MAPE: 0.0770, Valid RMSE: 5.3335, Training Time: 63.0268/epoch
+Iter: 000, Train Loss: 2.6804, Train MAPE: 0.0745, Train RMSE: 5.4731
+Iter: 100, Train Loss: 2.7636, Train MAPE: 0.0723, Train RMSE: 5.2308
+Iter: 200, Train Loss: 3.0169, Train MAPE: 0.0863, Train RMSE: 6.2660
+Iter: 300, Train Loss: 2.7508, Train MAPE: 0.0649, Train RMSE: 5.2663
+Epoch: 078, Inference Time: 3.8206 secs
+Epoch: 078, Train Loss: 2.7698, Train MAPE: 0.0737, Train RMSE: 5.5150, Valid Loss: 2.7689, Valid MAPE: 0.0740, Valid RMSE: 5.4085, Training Time: 63.1229/epoch
+Iter: 000, Train Loss: 2.6823, Train MAPE: 0.0676, Train RMSE: 5.2825
+Iter: 100, Train Loss: 2.8782, Train MAPE: 0.0858, Train RMSE: 6.1407
+Iter: 200, Train Loss: 2.5958, Train MAPE: 0.0593, Train RMSE: 4.9976
+Iter: 300, Train Loss: 2.7180, Train MAPE: 0.0670, Train RMSE: 5.3913
+Epoch: 079, Inference Time: 3.8225 secs
+Epoch: 079, Train Loss: 2.7695, Train MAPE: 0.0737, Train RMSE: 5.5148, Valid Loss: 2.7791, Valid MAPE: 0.0758, Valid RMSE: 5.4348, Training Time: 63.1111/epoch
+Iter: 000, Train Loss: 2.9623, Train MAPE: 0.0800, Train RMSE: 5.9474
+Iter: 100, Train Loss: 2.7563, Train MAPE: 0.0692, Train RMSE: 5.3920
+Iter: 200, Train Loss: 2.4976, Train MAPE: 0.0625, Train RMSE: 5.0604
+Iter: 300, Train Loss: 2.7739, Train MAPE: 0.0712, Train RMSE: 5.3865
+Epoch: 080, Inference Time: 3.8190 secs
+Epoch: 080, Train Loss: 2.7675, Train MAPE: 0.0736, Train RMSE: 5.5097, Valid Loss: 2.7634, Valid MAPE: 0.0793, Valid RMSE: 5.3781, Training Time: 63.1228/epoch
+Iter: 000, Train Loss: 2.8070, Train MAPE: 0.0724, Train RMSE: 5.4260
+Iter: 100, Train Loss: 3.0197, Train MAPE: 0.0916, Train RMSE: 6.0779
+Iter: 200, Train Loss: 2.8825, Train MAPE: 0.0775, Train RMSE: 5.7964
+Iter: 300, Train Loss: 2.8575, Train MAPE: 0.0789, Train RMSE: 5.5410
+Epoch: 081, Inference Time: 3.8253 secs
+Epoch: 081, Train Loss: 2.7705, Train MAPE: 0.0737, Train RMSE: 5.5125, Valid Loss: 2.7780, Valid MAPE: 0.0771, Valid RMSE: 5.4020, Training Time: 63.1035/epoch
+Iter: 000, Train Loss: 2.9119, Train MAPE: 0.0828, Train RMSE: 5.9304
+Iter: 100, Train Loss: 2.7653, Train MAPE: 0.0791, Train RMSE: 5.7118
+Iter: 200, Train Loss: 2.7856, Train MAPE: 0.0678, Train RMSE: 5.1381
+Iter: 300, Train Loss: 2.8845, Train MAPE: 0.0871, Train RMSE: 5.7166
+Epoch: 082, Inference Time: 3.8265 secs
+Epoch: 082, Train Loss: 2.7732, Train MAPE: 0.0738, Train RMSE: 5.5184, Valid Loss: 2.7375, Valid MAPE: 0.0761, Valid RMSE: 5.2978, Training Time: 63.0781/epoch
+Iter: 000, Train Loss: 2.9020, Train MAPE: 0.0820, Train RMSE: 5.8168
+Iter: 100, Train Loss: 2.8801, Train MAPE: 0.0786, Train RMSE: 5.6855
+Iter: 200, Train Loss: 2.8666, Train MAPE: 0.0746, Train RMSE: 5.5944
+Iter: 300, Train Loss: 2.7074, Train MAPE: 0.0762, Train RMSE: 5.4821
+Epoch: 083, Inference Time: 3.8296 secs
+Epoch: 083, Train Loss: 2.7621, Train MAPE: 0.0734, Train RMSE: 5.4968, Valid Loss: 2.7708, Valid MAPE: 0.0746, Valid RMSE: 5.4109, Training Time: 63.0066/epoch
+Iter: 000, Train Loss: 2.6595, Train MAPE: 0.0673, Train RMSE: 5.4003
+Iter: 100, Train Loss: 2.7682, Train MAPE: 0.0751, Train RMSE: 5.4228
+Iter: 200, Train Loss: 2.8388, Train MAPE: 0.0725, Train RMSE: 5.6307
+Iter: 300, Train Loss: 2.7542, Train MAPE: 0.0767, Train RMSE: 5.6477
+Epoch: 084, Inference Time: 3.8275 secs
+Epoch: 084, Train Loss: 2.7625, Train MAPE: 0.0734, Train RMSE: 5.4955, Valid Loss: 2.7746, Valid MAPE: 0.0801, Valid RMSE: 5.3778, Training Time: 63.1110/epoch
+Iter: 000, Train Loss: 2.8265, Train MAPE: 0.0825, Train RMSE: 5.7286
+Iter: 100, Train Loss: 3.0234, Train MAPE: 0.0821, Train RMSE: 6.0558
+Iter: 200, Train Loss: 2.8440, Train MAPE: 0.0752, Train RMSE: 5.6573
+Iter: 300, Train Loss: 2.8646, Train MAPE: 0.0850, Train RMSE: 5.8037
+Epoch: 085, Inference Time: 3.8211 secs
+Epoch: 085, Train Loss: 2.7652, Train MAPE: 0.0735, Train RMSE: 5.5019, Valid Loss: 2.7478, Valid MAPE: 0.0760, Valid RMSE: 5.3355, Training Time: 63.0430/epoch
+Iter: 000, Train Loss: 2.7061, Train MAPE: 0.0642, Train RMSE: 5.1372
+Iter: 100, Train Loss: 2.6660, Train MAPE: 0.0689, Train RMSE: 5.3727
+Iter: 200, Train Loss: 2.6810, Train MAPE: 0.0709, Train RMSE: 5.4049
+Iter: 300, Train Loss: 2.7010, Train MAPE: 0.0673, Train RMSE: 5.1638
+Epoch: 086, Inference Time: 3.8200 secs
+Epoch: 086, Train Loss: 2.7635, Train MAPE: 0.0734, Train RMSE: 5.4975, Valid Loss: 2.7838, Valid MAPE: 0.0795, Valid RMSE: 5.4334, Training Time: 63.0528/epoch
+Iter: 000, Train Loss: 2.7278, Train MAPE: 0.0724, Train RMSE: 5.5917
+Iter: 100, Train Loss: 2.8425, Train MAPE: 0.0769, Train RMSE: 5.6779
+Iter: 200, Train Loss: 2.5322, Train MAPE: 0.0598, Train RMSE: 4.7235
+Iter: 300, Train Loss: 2.7020, Train MAPE: 0.0723, Train RMSE: 5.4492
+Epoch: 087, Inference Time: 3.8194 secs
+Epoch: 087, Train Loss: 2.7612, Train MAPE: 0.0734, Train RMSE: 5.4906, Valid Loss: 2.7724, Valid MAPE: 0.0781, Valid RMSE: 5.4216, Training Time: 63.0074/epoch
+Iter: 000, Train Loss: 2.6852, Train MAPE: 0.0708, Train RMSE: 5.4408
+Iter: 100, Train Loss: 2.8640, Train MAPE: 0.0789, Train RMSE: 5.9000
+Iter: 200, Train Loss: 2.6637, Train MAPE: 0.0662, Train RMSE: 5.1871
+Iter: 300, Train Loss: 2.8470, Train MAPE: 0.0792, Train RMSE: 5.8028
+Epoch: 088, Inference Time: 3.8218 secs
+Epoch: 088, Train Loss: 2.7580, Train MAPE: 0.0733, Train RMSE: 5.4855, Valid Loss: 2.7587, Valid MAPE: 0.0768, Valid RMSE: 5.3898, Training Time: 63.0788/epoch
+Iter: 000, Train Loss: 2.7777, Train MAPE: 0.0724, Train RMSE: 5.4594
+Iter: 100, Train Loss: 3.0525, Train MAPE: 0.0834, Train RMSE: 6.1399
+Iter: 200, Train Loss: 2.7227, Train MAPE: 0.0721, Train RMSE: 5.4143
+Iter: 300, Train Loss: 2.8992, Train MAPE: 0.0843, Train RMSE: 6.0239
+Epoch: 089, Inference Time: 3.8304 secs
+Epoch: 089, Train Loss: 2.7608, Train MAPE: 0.0734, Train RMSE: 5.4900, Valid Loss: 2.8281, Valid MAPE: 0.0848, Valid RMSE: 5.5292, Training Time: 63.0531/epoch
+Iter: 000, Train Loss: 2.6786, Train MAPE: 0.0734, Train RMSE: 5.4828
+Iter: 100, Train Loss: 2.6208, Train MAPE: 0.0673, Train RMSE: 5.1105
+Iter: 200, Train Loss: 2.8180, Train MAPE: 0.0719, Train RMSE: 5.5727
+Iter: 300, Train Loss: 2.6908, Train MAPE: 0.0740, Train RMSE: 5.5057
+Epoch: 090, Inference Time: 3.8366 secs
+Epoch: 090, Train Loss: 2.7597, Train MAPE: 0.0733, Train RMSE: 5.4849, Valid Loss: 2.7680, Valid MAPE: 0.0773, Valid RMSE: 5.3832, Training Time: 63.1113/epoch
+Iter: 000, Train Loss: 2.7829, Train MAPE: 0.0772, Train RMSE: 5.5204
+Iter: 100, Train Loss: 2.8593, Train MAPE: 0.0748, Train RMSE: 5.6032
+Iter: 200, Train Loss: 2.6710, Train MAPE: 0.0693, Train RMSE: 5.1411
+Iter: 300, Train Loss: 2.6904, Train MAPE: 0.0697, Train RMSE: 5.3083
+Epoch: 091, Inference Time: 3.8343 secs
+Epoch: 091, Train Loss: 2.7525, Train MAPE: 0.0730, Train RMSE: 5.4691, Valid Loss: 2.7546, Valid MAPE: 0.0775, Valid RMSE: 5.3679, Training Time: 63.0380/epoch
+Iter: 000, Train Loss: 2.9151, Train MAPE: 0.0863, Train RMSE: 5.9197
+Iter: 100, Train Loss: 2.5924, Train MAPE: 0.0626, Train RMSE: 5.1450
+Iter: 200, Train Loss: 2.8163, Train MAPE: 0.0764, Train RMSE: 5.6514
+Iter: 300, Train Loss: 2.7591, Train MAPE: 0.0759, Train RMSE: 5.4537
+Epoch: 092, Inference Time: 3.8217 secs
+Epoch: 092, Train Loss: 2.7543, Train MAPE: 0.0731, Train RMSE: 5.4744, Valid Loss: 2.7467, Valid MAPE: 0.0761, Valid RMSE: 5.3489, Training Time: 63.0815/epoch
+Iter: 000, Train Loss: 2.9083, Train MAPE: 0.0813, Train RMSE: 5.8868
+Iter: 100, Train Loss: 2.7339, Train MAPE: 0.0747, Train RMSE: 5.6672
+Iter: 200, Train Loss: 2.6262, Train MAPE: 0.0665, Train RMSE: 5.1327
+Iter: 300, Train Loss: 2.6812, Train MAPE: 0.0676, Train RMSE: 5.1945
+Epoch: 093, Inference Time: 3.8294 secs
+Epoch: 093, Train Loss: 2.7572, Train MAPE: 0.0732, Train RMSE: 5.4790, Valid Loss: 2.7456, Valid MAPE: 0.0764, Valid RMSE: 5.3287, Training Time: 63.0160/epoch
+Iter: 000, Train Loss: 2.8769, Train MAPE: 0.0807, Train RMSE: 5.7148
+Iter: 100, Train Loss: 2.8375, Train MAPE: 0.0689, Train RMSE: 5.4819
+Iter: 200, Train Loss: 2.8785, Train MAPE: 0.0839, Train RMSE: 5.7861
+Iter: 300, Train Loss: 2.4200, Train MAPE: 0.0583, Train RMSE: 4.7152
+Epoch: 094, Inference Time: 3.8258 secs
+Epoch: 094, Train Loss: 2.7529, Train MAPE: 0.0731, Train RMSE: 5.4710, Valid Loss: 2.7577, Valid MAPE: 0.0748, Valid RMSE: 5.3009, Training Time: 63.1524/epoch
+Iter: 000, Train Loss: 2.7803, Train MAPE: 0.0712, Train RMSE: 5.4263
+Iter: 100, Train Loss: 2.7708, Train MAPE: 0.0695, Train RMSE: 5.3005
+Iter: 200, Train Loss: 2.8234, Train MAPE: 0.0764, Train RMSE: 5.5840
+Iter: 300, Train Loss: 2.7026, Train MAPE: 0.0741, Train RMSE: 5.5006
+Epoch: 095, Inference Time: 3.8184 secs
+Epoch: 095, Train Loss: 2.7553, Train MAPE: 0.0731, Train RMSE: 5.4684, Valid Loss: 2.7865, Valid MAPE: 0.0786, Valid RMSE: 5.3571, Training Time: 63.0586/epoch
+Iter: 000, Train Loss: 2.8656, Train MAPE: 0.0750, Train RMSE: 5.5799
+Iter: 100, Train Loss: 3.0083, Train MAPE: 0.0850, Train RMSE: 6.1010
+Iter: 200, Train Loss: 2.8019, Train MAPE: 0.0746, Train RMSE: 5.4659
+Iter: 300, Train Loss: 2.7549, Train MAPE: 0.0795, Train RMSE: 5.6248
+Epoch: 096, Inference Time: 3.8132 secs
+Epoch: 096, Train Loss: 2.7518, Train MAPE: 0.0730, Train RMSE: 5.4683, Valid Loss: 2.7688, Valid MAPE: 0.0752, Valid RMSE: 5.4067, Training Time: 63.1206/epoch
+Iter: 000, Train Loss: 2.5899, Train MAPE: 0.0678, Train RMSE: 5.1942
+Iter: 100, Train Loss: 2.8103, Train MAPE: 0.0792, Train RMSE: 5.6180
+Iter: 200, Train Loss: 2.7816, Train MAPE: 0.0698, Train RMSE: 5.5789
+Iter: 300, Train Loss: 2.9464, Train MAPE: 0.0816, Train RMSE: 5.8008
+Epoch: 097, Inference Time: 3.8282 secs
+Epoch: 097, Train Loss: 2.7515, Train MAPE: 0.0730, Train RMSE: 5.4674, Valid Loss: 2.7983, Valid MAPE: 0.0742, Valid RMSE: 5.4231, Training Time: 63.0304/epoch
+Iter: 000, Train Loss: 2.9015, Train MAPE: 0.0725, Train RMSE: 5.6396
+Iter: 100, Train Loss: 2.8822, Train MAPE: 0.0799, Train RMSE: 6.0181
+Iter: 200, Train Loss: 2.9945, Train MAPE: 0.0842, Train RMSE: 6.0224
+Iter: 300, Train Loss: 2.8674, Train MAPE: 0.0738, Train RMSE: 5.6033
+Epoch: 098, Inference Time: 3.8328 secs
+Epoch: 098, Train Loss: 2.7503, Train MAPE: 0.0729, Train RMSE: 5.4600, Valid Loss: 2.7574, Valid MAPE: 0.0771, Valid RMSE: 5.3791, Training Time: 63.0752/epoch
+Iter: 000, Train Loss: 2.5268, Train MAPE: 0.0614, Train RMSE: 5.0615
+Iter: 100, Train Loss: 2.6685, Train MAPE: 0.0708, Train RMSE: 5.3584
+Iter: 200, Train Loss: 2.8504, Train MAPE: 0.0797, Train RMSE: 5.7844
+Iter: 300, Train Loss: 2.7400, Train MAPE: 0.0745, Train RMSE: 5.4863
+Epoch: 099, Inference Time: 3.8197 secs
+Epoch: 099, Train Loss: 2.7501, Train MAPE: 0.0729, Train RMSE: 5.4605, Valid Loss: 2.7731, Valid MAPE: 0.0793, Valid RMSE: 5.4228, Training Time: 63.0296/epoch
+Iter: 000, Train Loss: 2.7866, Train MAPE: 0.0780, Train RMSE: 5.5785
+Iter: 100, Train Loss: 2.6443, Train MAPE: 0.0688, Train RMSE: 5.1515
+Iter: 200, Train Loss: 2.8898, Train MAPE: 0.0824, Train RMSE: 5.7573
+Iter: 300, Train Loss: 2.8142, Train MAPE: 0.0784, Train RMSE: 5.5159
+Epoch: 100, Inference Time: 3.8169 secs
+Epoch: 100, Train Loss: 2.7459, Train MAPE: 0.0728, Train RMSE: 5.4484, Valid Loss: 2.8051, Valid MAPE: 0.0759, Valid RMSE: 5.4810, Training Time: 63.1248/epoch
+Training finished
+The valid loss on best model is 2.7318 (epoch 74)
+Evaluate best model on test data for horizon 1, Test MAE: 2.2236, Test MAPE: 0.0533, Test RMSE: 3.8535
+Evaluate best model on test data for horizon 2, Test MAE: 2.5038, Test MAPE: 0.0626, Test RMSE: 4.6393
+Evaluate best model on test data for horizon 3, Test MAE: 2.6911, Test MAPE: 0.0695, Test RMSE: 5.1631
+Evaluate best model on test data for horizon 4, Test MAE: 2.8414, Test MAPE: 0.0755, Test RMSE: 5.5746
+Evaluate best model on test data for horizon 5, Test MAE: 2.9642, Test MAPE: 0.0806, Test RMSE: 5.9050
+Evaluate best model on test data for horizon 6, Test MAE: 3.0719, Test MAPE: 0.0846, Test RMSE: 6.1901
+Evaluate best model on test data for horizon 7, Test MAE: 3.1674, Test MAPE: 0.0878, Test RMSE: 6.4494
+Evaluate best model on test data for horizon 8, Test MAE: 3.2558, Test MAPE: 0.0909, Test RMSE: 6.6805
+Evaluate best model on test data for horizon 9, Test MAE: 3.3296, Test MAPE: 0.0935, Test RMSE: 6.8766
+Evaluate best model on test data for horizon 10, Test MAE: 3.3995, Test MAPE: 0.0957, Test RMSE: 7.0500
+Evaluate best model on test data for horizon 11, Test MAE: 3.4659, Test MAPE: 0.0979, Test RMSE: 7.2085
+Evaluate best model on test data for horizon 12, Test MAE: 3.5308, Test MAPE: 0.0998, Test RMSE: 7.3563
+On average over 12 horizons, Test MAE: 3.0371, Test MAPE: 0.0826, Test RMSE: 6.0789
+Total time spent: done

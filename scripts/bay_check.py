@@ -7,10 +7,15 @@ one per day, seeds 0-2), then the same per-incident paired bootstrap as scripts/
 
 PEMS-BAY has one gap: 2017-03-12 02:00-02:55 (DST) is missing, so after it the row index lags wall
 clock by 12 steps. drift.DetectOnly uses now % 288 as the time-of-day slot, so the profile is built by
-wall-clock slot and then rolled by 12; validation and test are both after the gap, so this is exact there.
+wall-clock slot and then rolled by the number of missing steps before validation (12 on BAY, 0 if the
+series has no gap); validation and test are both after the gap, so this is exact there.
 
-  python scripts/bay_check.py      # resumable; results/bay/
+The same script tests other checkpoints, e.g. the extra METR-LA training seeds:
+
+  python scripts/bay_check.py                                    # PEMS-BAY, results/bay/
+  python scripts/bay_check.py --dataset metr --ckpt checkpoints/metr_s1_exp1_best_2.73.pth --out results/seeds/s1
 """
+import argparse
 import ast
 import json
 import sys
@@ -34,18 +39,22 @@ from incident_ci import boot_ci, per_incident_mae  # noqa: E402
 from run_experiments import DEV, period_masks  # noqa: E402
 
 BAY = ROOT / "data_bay"
-OUT = ROOT / "results" / "bay"
+OUT = ROOT / "results" / "bay"  # set from --out in main()
+DATASETS = {  # speed df, scaler dir, adjacency pickle, nodes
+    "bay": (lambda: pd.read_hdf(BAY / "pems-bay-pd3.h5"), BAY / "PEMS-BAY", BAY / "sensor_graph" / "adj_mx_bay.pkl", 325),
+    "metr": (lambda: data.load_speed_df(), data.DATA / "METR-LA", data.ADJ_PKL, 207),
+}
+ADJ, NODES = None, None
 VARIANTS = {k: v for k, v in ((json.loads(l)["name"], json.loads(l)) for f in ("test_variants.jsonl", "test_variants_ewma.jsonl")
             for l in (ROOT / "results" / f).read_text(encoding="utf-8").splitlines()
             if l.strip() and not l.startswith("#")) if k in ("static", "ewma", "node-global")}
-DST_SHIFT = 12
 
 
 def build(ckpt):
-    return gwn.build(DEV, ckpt, adj_pkl=BAY / "sensor_graph" / "adj_mx_bay.pkl", nodes=325)
+    return gwn.build(DEV, ckpt, adj_pkl=ADJ, nodes=NODES)
 
 
-def setup(ckpt, speed, tod, scaler, adj):
+def setup(ckpt, speed, tod, scaler, adj, shift):
     """Detector config as in run_experiments.detector_config, with BAY's error profile and band."""
     f = OUT / "profile.npz"
     n_train, n_val, _ = data.split_bounds(len(speed))
@@ -62,7 +71,7 @@ def setup(ckpt, speed, tod, scaler, adj):
                 mu[k], sd[k] = np.nanmean(err[slot == k], 0), np.nanstd(err[slot == k], 0)
         mu = np.where(np.isnan(mu), np.nanmean(err, 0), mu)
         sd = np.maximum(np.where(np.isnan(sd), np.nanstd(err, 0), sd), 0.5)
-        mu, sd = np.roll(mu, -DST_SHIFT, 0), np.roll(sd, -DST_SHIFT, 0)  # index slot s = wall slot s + 12
+        mu, sd = np.roll(mu, -shift, 0), np.roll(sd, -shift, 0)  # index slot s = wall slot s + shift
         np.savez(f, mu=mu, sd=sd)
     z = np.load(f)
     c = json.loads((ROOT / "results" / "detector.json").read_text())
@@ -83,15 +92,26 @@ def setup(ckpt, speed, tod, scaler, adj):
 
 
 def main():
+    global OUT, ADJ, NODES
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", choices=DATASETS, default="bay")
+    ap.add_argument("--ckpt", default=None, help="default: the newest <dataset>_exp1_best_*.pth")
+    ap.add_argument("--out", default=None, help="default: results/bay for bay, required otherwise")
+    a = ap.parse_args()
+    load_df, scaler_dir, ADJ, NODES = DATASETS[a.dataset]
+    OUT = ROOT / (a.out or ("results/bay" if a.dataset == "bay" else ap.error("--out is required")))
     OUT.mkdir(parents=True, exist_ok=True)
-    ckpt = sorted((ROOT / "checkpoints").glob("bay_exp1_best_*.pth"))[-1]
-    df = pd.read_hdf(BAY / "pems-bay-pd3.h5")
+    ckpt = Path(a.ckpt) if a.ckpt else sorted((ROOT / "checkpoints").glob(f"{a.dataset}_exp1_best_*.pth"))[-1]
+    df = load_df()
     speed, tod = df.values.astype(np.float32), replay.time_of_day(df.index)
-    scaler = data.official_scaler(BAY / "PEMS-BAY")
-    _, adj = data.load_adj(BAY / "sensor_graph" / "adj_mx_bay.pkl")
+    scaler = data.official_scaler(scaler_dir)
+    _, adj = data.load_adj(ADJ)
     t0, t_end = data.test_start(len(speed)), len(speed) - 1 - replay.SEQ
-    det0, band = setup(ckpt, speed, tod, scaler, adj)
-    print(f"{ckpt.name}; test steps {t_end - t0 + 1}; band {band['det']}", flush=True)
+    n_train, _, _ = data.split_bounds(len(speed))
+    v0 = replay.SEQ - 1 + n_train
+    shift = int((df.index[v0] - df.index[0]) / pd.Timedelta("5min")) - v0  # steps missing before validation
+    det0, band = setup(ckpt, speed, tod, scaler, adj, shift)
+    print(f"{ckpt.name}; test steps {t_end - t0 + 1}; slot shift {shift}; band {band['det']}", flush=True)
 
     rows = []
     for dur in (9, 24):
