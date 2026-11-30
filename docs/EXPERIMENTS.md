@@ -655,7 +655,7 @@ agree with the table above to within 0.01 mph (per-incident averaging vs pooled)
 
 Conclusion: the adapter's gain is small but clearly non-zero at both lengths, and it is the most
 consistent method (it improves the largest share of incidents). The head update is a true zero.
-Limitation: one trained checkpoint, so training variance is not in these intervals.
+Limitation: one trained checkpoint, so training variance is not in these intervals. See "Training seeds" below for five models.
 
 ## External baseline: EWMA residual correction (2026-11-25)
 
@@ -703,3 +703,40 @@ less than on METR-LA, and the adapter leaves the 60-min horizon unchanged (max_h
 Supports the METR-LA conclusion: the learned, detector-triggered update adds nothing over simple bias
 correction. Settings were not retuned for BAY, which is deliberate (a fair transfer test) but means
 neither method is at its best here.
+
+## Training seeds: five METR-LA models (2026-11-30)
+
+Question: does the adapter vs EWMA comparison survive training variance? The first checkpoint was
+trained without a fixed seed. Four more were trained with `scripts/train_resumable.py --seed 1..4`,
+same flags, 100 epochs each (about 2 h on the laptop GPU).
+
+| model | best val epoch | test MAE 15 / 30 / 60 min |
+|---|---|---|
+| original | | 2.703 / 3.095 / 3.533 |
+| seed 1 | 88 | 2.678 / 3.047 / 3.503 |
+| seed 2 | 99 | 2.705 / 3.056 / 3.493 |
+| seed 3 | 54 | 2.718 / 3.109 / 3.594 |
+| seed 4 | 74 | 2.691 / 3.072 / 3.531 |
+| mean (sd) | | 2.699 (0.015) / 3.076 (0.026) / 3.531 (0.039) |
+
+Each model was then run through `scripts/bay_check.py --dataset metr` (static, EWMA, node-global, the
+METR-LA settings unchanged, error profile and band recomputed per model). The incident schedules do
+not depend on the model, so all five see the same 65 and 62 incidents. Rerunning the original
+checkpoint this way gives exactly the numbers in `results/incident_ci.csv` (+0.1335 EWMA, +0.1952
+node-global at 45 min).
+
+`scripts/seed_ci.py` pools the five with a two-level bootstrap: resample models, then incidents, and
+average. Results in `results/seeds/metr_pooled_ci.csv`.
+
+| comparison (gain in mph, 95% CI) | 45 min | 2 h |
+|---|---|---|
+| EWMA vs static | +0.150 [+0.125, +0.182] | +0.318 [+0.241, +0.409] |
+| node-global vs static | +0.230 [+0.159, +0.311] | +0.272 [+0.186, +0.375] |
+| node-global vs EWMA | +0.080 [+0.017, +0.148] | -0.046 [-0.115, +0.027] |
+| node-global vs EWMA, per model | +0.062 +0.082 +0.068 +0.058 +0.131 | -0.005 -0.060 -0.076 -0.030 -0.061 |
+
+Conclusion: the direction is stable across training seeds. The adapter beats EWMA on 45-minute
+blockages in every model, and the pooled interval now excludes zero. On 2 h blockages EWMA is ahead
+in every model but the pooled interval includes zero. This revises the single-checkpoint reading
+("adds nothing") to: a small edge on short blockages, none on long ones. With five models the
+model-level resampling is coarse, so the pooled interval is approximate.
