@@ -425,6 +425,32 @@ class Hybrid:
 
 
 # name -> factory(model, tod, scaler, device, band=..., **detector and policy kwargs)
+class EWMAResidual(Static):
+    """External baseline: per-sensor exponentially weighted mean of the t+1 residual (true - forecast,
+    mph), added to every horizon with weight decay**k. No detector, no gradient steps. The standard
+    cheap online bias correction that any learned adaptation should beat."""
+
+    def __init__(self, model, tod, scaler, device, band=None, alpha=0.3, decay=0.8, **det):
+        self.alpha, self.std = alpha, scaler[1]
+        self.w = torch.tensor(decay ** np.arange(SEQ), dtype=torch.float32, device=device)[None, :, None]
+        self.c, self.alarms = None, []  # alarms: interface only, this policy has no detector
+
+    def step(self, now, labels, past):
+        for s, k, p, y in labels:
+            if k != 0:
+                continue
+            r = np.where(y != 0, y - p, 0.0)  # missing readings leave the correction unchanged
+            if self.c is None:
+                self.c = np.zeros_like(r)
+            self.c = np.where(y != 0, (1 - self.alpha) * self.c + self.alpha * r, self.c)
+
+    def adjust(self, out, x):
+        if self.c is None:
+            return out
+        c = torch.as_tensor(self.c / self.std, dtype=out.dtype, device=out.device)
+        return out + self.w * c[None, None, :]
+
+
 POLICIES = {
     "static": lambda model, tod, scaler, device, band=None, **det: DetectOnly(**det),
     "head": HeadAdapt,
@@ -432,6 +458,7 @@ POLICIES = {
     "persist": Persist,
     "hybrid": Hybrid,
     "blend": LearnedBlend,
+    "ewma": EWMAResidual,
     "naive": lambda model, tod, scaler, device, band=None, **det: NaiveFT(model, tod, scaler, device),
 }
 

@@ -48,7 +48,7 @@ def patch_upstream():
     cls.__init__, cls._patched = __init__, True
 
 
-def build(device="cuda:0", ckpt=None, adj_pkl=None):
+def build(device="cuda:0", ckpt=None, adj_pkl=None, nodes=207):
     """gwnet with the paper configuration (README flags), in eval() mode."""
     import torch
     import util  # upstream util.py
@@ -57,7 +57,7 @@ def build(device="cuda:0", ckpt=None, adj_pkl=None):
     _, _, adj = util.load_adj(str(adj_pkl), "doubletransition")
     supports = [torch.tensor(a).to(device) for a in adj]
     # same arguments as engine.trainer with train.py defaults and --randomadj (aptinit=None)
-    net = gwn_model.gwnet(device, 207, 0.3, supports=supports, gcn_bool=True, addaptadj=True,
+    net = gwn_model.gwnet(device, nodes, 0.3, supports=supports, gcn_bool=True, addaptadj=True,
                           aptinit=None, in_dim=2, out_dim=12, residual_channels=32,
                           dilation_channels=32, skip_channels=256, end_channels=512)
     net.to(device)

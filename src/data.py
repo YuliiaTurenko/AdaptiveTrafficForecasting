@@ -13,13 +13,15 @@ ADJ_PKL = DATA / "sensor_graph" / "adj_mx.pkl"
 SEQ_IN = SEQ_OUT = 12
 
 
-def load_speed_df(path=RAW_H5):
-    """(T, N) DataFrame of mph, 0.0 = missing. Reads the old pandas layout with pytables directly."""
+def load_speed_df(path=RAW_H5, group="df"):
+    """(T, N) DataFrame of mph, 0.0 = missing. Reads the old pandas layout with pytables directly.
+    METR-LA stores it under /df with byte-string sensor ids, PEMS-BAY under /speed with int ids."""
+    name = lambda c: c.decode() if isinstance(c, bytes) else str(c)
     with tables.open_file(str(path)) as f:
-        g = f.root.df
+        g = f.root[group]
         index = pd.to_datetime(g.axis1[:])
-        cols = [c.decode() for c in g.axis0[:]]
-        assert [c.decode() for c in g.block0_items[:]] == cols
+        cols = [name(c) for c in g.axis0[:]]
+        assert [name(c) for c in g.block0_items[:]] == cols
         return pd.DataFrame(g.block0_values[:], index=index, columns=cols)
 
 
@@ -71,9 +73,9 @@ def masked(y):
     return y != 0.0
 
 
-def convert_for_pandas3(src=RAW_H5, dst=DATA / "metr-la-pd3.h5"):
+def convert_for_pandas3(src=RAW_H5, dst=DATA / "metr-la-pd3.h5", group="df"):
     """Re-save so the official generate_training_data.py (pd.read_hdf) works with pandas 3."""
-    load_speed_df(src).to_hdf(dst, key="df")
+    load_speed_df(src, group).astype("float64").to_hdf(dst, key="df")
     return dst
 
 

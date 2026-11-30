@@ -7,3 +7,6 @@ __pycache__/
 results/replays/
 results/*.err
 results/tune_cache/
+data_bay/
+results/bay/*.npz
+results/seeds/**/*.npz

@@ -633,3 +633,110 @@ For the report: rule-severe is a result about the synthetic scenario, not eviden
 the last speed helps in real incidents. The honest test of online adaptation is the real-event
 scenario (spec scenario 2, mined events).
 LearnedBlend is kept in the code but not used. Nothing from v1 changes.
+
+
+## Per-incident confidence intervals (2026-11-25)
+
+Question: are the test gains above noise? `scripts/incident_ci.py` recomputes disrupted MAE per
+incident from the saved replays. Disrupted means the affected sensors with target time in
+[onset, end + 12], averaged over 15/30/60 min. It then bootstraps the mean paired gain over static
+(20k resamples). Incidents are pooled over seeds 0-2: n = 65 at dur 9 and n = 62 at dur 24. Means
+agree with the table above to within 0.01 mph (per-incident averaging vs pooled).
+
+| variant | dur 9 gain [95% CI] | % incidents improved | dur 24 gain [95% CI] | % improved |
+|---|---|---|---|---|
+| naive | -3.367 [-3.943, -2.787] | 8 | -2.123 [-2.992, -1.246] | 23 |
+| head | +0.002 [-0.012, +0.015] | 58 | -0.002 [-0.056, +0.051] | 55 |
+| head-reset | -0.156 [-0.254, -0.072] | 20 | -0.046 [-0.208, +0.120] | 34 |
+| node-global (ours) | +0.195 [+0.127, +0.271] | 69 | +0.268 [+0.167, +0.410] | 82 |
+| node-safe | +0.157 [+0.059, +0.270] | 54 | +0.301 [+0.200, +0.414] | 76 |
+| node-strong | +0.183 [+0.057, +0.319] | 55 | +0.473 [+0.288, +0.684] | 63 |
+| rule-severe | +0.131 [+0.056, +0.223] | 43 | +0.859 [+0.582, +1.163] | 63 |
+
+Conclusion: the adapter's gain is small but clearly non-zero at both lengths, and it is the most
+consistent method (it improves the largest share of incidents). The head update is a true zero.
+Limitation: one trained checkpoint, so training variance is not in these intervals. See "Training seeds" below for five models.
+
+## External baseline: EWMA residual correction (2026-11-25)
+
+Hypothesis: the adapter's gain comes from per-sensor bias correction, which a plain online method gets
+without a detector or gradient steps. Change: `EWMAResidual` policy (per-sensor EWMA of the t+1
+residual, alpha, added to horizon k with weight decay^k). Validation grid (seeds 100-102):
+alpha in {0.1, 0.3, 0.6} x decay in {0.7, 0.9}, both lengths, logged in results/tuning.csv. Faster
+adaptation buys more disrupted gain (up to +0.56 at dur 24) at a steep normal-period cost (up to
++0.25). Only alpha 0.1 / decay 0.7 meets the 0.005 constraint (+0.0050 / +0.0048, val gain +0.129 /
++0.204), so that one config went to test once.
+
+Test (per-incident bootstrap, scripts/incident_ci.py): dur 9 +0.134 [+0.116, +0.154], better in 98 %
+of incidents; dur 24 +0.273 [+0.226, +0.323], better in 100 %. Normal 15-min MAE 2.6645 / 2.6342 vs
+node-global 2.6663 / 2.6359 and static 2.6626 / 2.6324.
+Paired adapter (node-global) minus EWMA: dur 9 +0.062 [-0.004, +0.132], adapter better in 49 % of
+incidents; dur 24 -0.005 [-0.102, +0.121], 47 %.
+
+Conclusion: not distinguishable. The adapter's gain is what simple bias correction delivers, and
+EWMA is more consistent (it helps nearly every incident) and cheaper on the normal period. Supports
+hypothesis. The defensible contribution of this repo is the measurement (reproduction, E1 error
+bound, the E16 persistence references and this comparison), not the adapter.
+
+## Second dataset: PEMS-BAY, no tuning (2026-11-27)
+
+Question: do the METR-LA conclusions hold on another network? Graph WaveNet was trained on PEMS-BAY
+with the same script and flags (`scripts/train_resumable.py --nodes 325`, best validation epoch 93).
+Test MAE at 15 / 30 / 60 min: 1.30 / 1.64 / 1.95 mph. Wu et al. report 1.30 / 1.63 / 1.95.
+
+`scripts/bay_check.py` then reran static, EWMA and node-global with every setting copied from METR-LA
+(detector, adapter and EWMA parameters). Only the per-sensor error profile (training period) and the
+normal band (validation) were recomputed. Same synthetic blockages, 3 schedules, 108 incidents per
+length. PEMS-BAY is missing 2017-03-12 02:00-02:55 (DST), so the profile is shifted by 12 steps to
+match the detector's row-based time slot; validation and test are after the gap.
+
+| comparison (gain in mph, 95% CI) | 45 min | 2 h |
+|---|---|---|
+| EWMA vs static | +0.042 [+0.033, +0.050], 81 % | +0.073 [+0.064, +0.082], 92 % |
+| node-global vs static | +0.028 [+0.014, +0.042], 65 % | +0.043 [+0.032, +0.054], 80 % |
+| node-global vs EWMA | -0.014 [-0.029, +0.000], 47 % | -0.030 [-0.042, -0.019], 33 % |
+
+Normal-period 15-min MAE: static 1.271 / 1.251, EWMA 1.272 / 1.253, node-global 1.272 / 1.252.
+
+Conclusion: the reproduction holds on a second dataset. Both online methods still help, but by much
+less than on METR-LA, and the adapter leaves the 60-min horizon unchanged (max_horizon 6). EWMA is now better than the adapter on 2 h blockages and tied on 45 min.
+Supports the METR-LA conclusion: the learned, detector-triggered update adds nothing over simple bias
+correction. Settings were not retuned for BAY, which is deliberate (a fair transfer test) but means
+neither method is at its best here.
+
+## Training seeds: five METR-LA models (2026-11-30)
+
+Question: does the adapter vs EWMA comparison survive training variance? The first checkpoint was
+trained without a fixed seed. Four more were trained with `scripts/train_resumable.py --seed 1..4`,
+same flags, 100 epochs each (about 2 h on the laptop GPU).
+
+| model | best val epoch | test MAE 15 / 30 / 60 min |
+|---|---|---|
+| original | | 2.703 / 3.095 / 3.533 |
+| seed 1 | 88 | 2.678 / 3.047 / 3.503 |
+| seed 2 | 99 | 2.705 / 3.056 / 3.493 |
+| seed 3 | 54 | 2.718 / 3.109 / 3.594 |
+| seed 4 | 74 | 2.691 / 3.072 / 3.531 |
+| mean (sd) | | 2.699 (0.015) / 3.076 (0.026) / 3.531 (0.039) |
+
+Each model was then run through `scripts/bay_check.py --dataset metr` (static, EWMA, node-global, the
+METR-LA settings unchanged, error profile and band recomputed per model). The incident schedules do
+not depend on the model, so all five see the same 65 and 62 incidents. Rerunning the original
+checkpoint this way gives exactly the numbers in `results/incident_ci.csv` (+0.1335 EWMA, +0.1952
+node-global at 45 min).
+
+`scripts/seed_ci.py` pools the five with a two-level bootstrap: resample models, then incidents, and
+average. Results in `results/seeds/metr_pooled_ci.csv`.
+
+| comparison (gain in mph, 95% CI) | 45 min | 2 h |
+|---|---|---|
+| EWMA vs static | +0.150 [+0.125, +0.182] | +0.318 [+0.241, +0.409] |
+| node-global vs static | +0.230 [+0.159, +0.311] | +0.272 [+0.186, +0.375] |
+| node-global vs EWMA | +0.080 [+0.017, +0.148] | -0.046 [-0.115, +0.027] |
+| node-global vs EWMA, per model | +0.062 +0.082 +0.068 +0.058 +0.131 | -0.005 -0.060 -0.076 -0.030 -0.061 |
+
+Conclusion: the direction is stable across training seeds. The adapter beats EWMA on 45-minute
+blockages in every model, and the pooled interval now excludes zero. On 2 h blockages EWMA is ahead
+in every model but the pooled interval includes zero. This revises the single-checkpoint reading
+("adds nothing") to: a small edge on short blockages, none on long ones. With five models the
+model-level resampling is coarse, so the pooled interval is approximate.
