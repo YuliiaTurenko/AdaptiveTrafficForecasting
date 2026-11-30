@@ -10,11 +10,10 @@ point to. An earlier draft of the spec contained made-up numbers, and none of th
 
 ## Where we left off (updated after each work day)
 
-2026-10-29. Two methods evaluated on test: the learned node adapter (best on 45-minute
-incidents) and the severe-slowdown rule (best on 2 h incidents). Details at the end of
-`docs/EXPERIMENTS.md`, team summary in `docs/TEAM_UPDATE.md`, figures in `results/`.
-Open: a hybrid that passes the normal-period constraint, mined real incidents as a scenario
-(the best check of whether the rule's thresholds transfer), dashboard.
+2026-11-30. Online methods evaluated with per-incident and per-seed confidence intervals, against
+an EWMA bias-correction baseline, on METR-LA (five models) and PEMS-BAY. Summary in README.md,
+details in `docs/EXPERIMENTS.md`, team summary in `docs/TEAM_UPDATE.md`.
+Open: mined real incidents as a scenario, the written report, the dashboard (Julia).
 
 To continue after a break or a shutdown:
 1. Tuning queue: `powershell -ExecutionPolicy Bypass -File scripts\start_tuning.ps1`. It runs
