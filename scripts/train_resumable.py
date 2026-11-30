@@ -35,6 +35,7 @@ ap.add_argument("--device", default="cuda:0")
 ap.add_argument("--data_dir", default=str(ROOT / "data/METR-LA"), help="npz windows from generate_training_data.py")
 ap.add_argument("--adj", default=str(ROOT / "data/sensor_graph/adj_mx.pkl"))
 ap.add_argument("--nodes", type=int, default=207, help="207 for METR-LA, 325 for PEMS-BAY")
+ap.add_argument("--seed", type=int, default=None, help="seeds torch and numpy; the original run had none")
 ap.add_argument("--print_every", type=int, default=100)
 a = ap.parse_args()
 if a.log:
@@ -46,6 +47,9 @@ import torch  # noqa: E402
 sys.path.insert(0, str(ROOT / "src"))
 import gwn  # noqa: E402
 
+if a.seed is not None:  # set before the model is built, so init weights depend on it
+    torch.manual_seed(a.seed)
+    np.random.seed(a.seed)
 gwn.patch_upstream()
 import util  # noqa: E402  (upstream)
 from engine import trainer  # noqa: E402  (upstream)
