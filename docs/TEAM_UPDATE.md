@@ -1,7 +1,7 @@
 # Update on the forecasting and online adaptation part
 
 Hi all, here's where my part stands and what changed compared with the original spec. Code and
-full notes are in the repo: `docs/PLAN.md` (plan and decisions), `docs/EXPERIMENTS.md` (every
+full notes are in the repo: `docs/EXPERIMENTS.md` (every
 experiment, the hypothesis behind it and the result) and `results/` (CSVs and figures).
 
 ## Baseline
@@ -77,4 +77,4 @@ Figures: `results/fig_mae_bars_dur9.png` and `..._dur24.png` (averages), example
 - The dashboard.
 
 Questions welcome. If anyone wants to rerun something, every long job can be stopped and
-resumed; the commands are at the top of `docs/PLAN.md`.
+resumed; the commands are in the README.
