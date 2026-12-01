@@ -12,8 +12,8 @@ The project is mainly a careful measurement of how much such online updates help
 is released only once its target time has passed, every method is compared on identical replays,
 and gains come with confidence intervals over incidents and over training seeds. The short
 answer: a learned, detector-triggered update helps, but a three-line bias correction (EWMA) gets
-most of the way there, and the learned update is ahead only on short blockages, by less than
-0.1 mph.
+most of the way there. The learned update is ahead only on short METR-LA blockages, by less than
+0.1 mph, and on PEMS-BAY EWMA is ahead.
 
 ## Results (test split)
 
@@ -83,7 +83,13 @@ per length):
 | per-sensor output adapter vs static | +0.028 [+0.014, +0.042] | +0.043 [+0.032, +0.054] |
 | adapter minus EWMA | -0.014 [-0.029, +0.000] | -0.030 [-0.042, -0.019] |
 
-Both methods still help, by much less than on METR-LA, and here EWMA is ahead. Since nothing was
+A second PEMS-BAY model (seed 1, test MAE 1.31 / 1.65 / 1.98) points the same way: adapter minus EWMA
+-0.020 [-0.035, -0.004] and -0.039 [-0.052, -0.026]. Pooled over the two models with `scripts/seed_ci.py`
+(two models make the model-level resampling very coarse), it is -0.017 [-0.033, -0.002] on 45 min and
+-0.035 [-0.048, -0.022] on 2 h blockages.
+
+Both methods still help, by much less than on METR-LA, and here EWMA is ahead on both lengths, so the
+adapter's small edge on short METR-LA blockages does not carry over. Since nothing was
 retuned for PEMS-BAY, neither method is at its best there.
 
 ## Limitations

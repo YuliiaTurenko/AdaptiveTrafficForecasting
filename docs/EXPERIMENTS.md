@@ -740,3 +740,20 @@ blockages in every model, and the pooled interval now excludes zero. On 2 h bloc
 in every model but the pooled interval includes zero. This revises the single-checkpoint reading
 ("adds nothing") to: a small edge on short blockages, none on long ones. With five models the
 model-level resampling is coarse, so the pooled interval is approximate.
+
+## PEMS-BAY, second training seed (2026-12-01)
+
+A second PEMS-BAY model was trained with `--seed 1` (best validation epoch 97, test MAE
+1.309 / 1.649 / 1.983) and run through `scripts/bay_check.py --dataset bay` with the same METR-LA
+settings. Results in `results/seeds/bay_s1/`, pooled with the first model in
+`results/seeds/bay_pooled_ci.csv`.
+
+| node-global vs EWMA (mph, 95% CI) | 45 min | 2 h |
+|---|---|---|
+| first model | -0.014 [-0.029, +0.000] | -0.030 [-0.042, -0.019] |
+| seed 1 | -0.020 [-0.035, -0.004] | -0.039 [-0.052, -0.026] |
+| pooled, 2 models | -0.017 [-0.033, -0.002] | -0.035 [-0.048, -0.022] |
+
+Conclusion: on PEMS-BAY EWMA beats the adapter on both blockage lengths in both models. The adapter's
+edge on short METR-LA blockages is specific to that dataset. A third seed was started and stopped
+early; the project is closed with two PEMS-BAY models.
