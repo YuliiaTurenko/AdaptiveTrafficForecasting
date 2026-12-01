@@ -55,7 +55,7 @@ online correction helps, the learned version is only slightly better than the si
 only on short blockages.
 
 On PEMS-BAY (second dataset, same settings, no retuning) the baseline again matches the paper
-(MAE 1.30 / 1.64 / 1.95) and both methods still help, by much less, with EWMA slightly ahead.
+(MAE 1.30 / 1.64 / 1.95) and both methods still help, by much less, with EWMA slightly ahead. A second PEMS-BAY model confirms this: EWMA is ahead on both 45 min and 2 h blockages (pooled adapter minus EWMA -0.017 and -0.035 mph, both intervals below zero).
 
 The severe-slowdown rule from the earlier update (0.85 mph better on 2 h blockages) should not be
 presented as a result about real traffic. On real deep slowdowns in the data, Graph WaveNet's own
