@@ -5,7 +5,7 @@ Run from the repository root:
     .venv\Scripts\python -m pip install -r app\requirements.txt
     .venv\Scripts\python -m streamlit run app\Home.py
 
-Reads only `results/*.csv` (no torch, no dataset). Tests: `python -m pytest tests -q`.
+Reads only `results/*.csv` (no torch, no dataset), except the Live replay page, which runs the model. Tests: `python -m pytest tests -q`.
 
 ### Stack
 
@@ -41,6 +41,7 @@ Reads only `results/*.csv` (no torch, no dataset). Tests: `python -m pytest test
 | **Detector** | Inspect detection rate, delay, false alarms per day, recovery time and update cost per method on the test replay. Browse every detector configuration tried on validation, colour them by detector, signal or aggregation, and list the best ones under a chosen false-alarm limit. |
 | **Tuning** | Filter all tuning runs by blockage length, limit compliance and text. See gain against normal-period cost, progress through the experiments, and a table of runs that can be downloaded as CSV. |
 | **Incidents** | View example forecasts around incidents (best and typical cases) and browse the incident schedule for each seed and blockage length with start and end times. |
+| **Live replay** | Replay a test-period day step by step with the trained model: a synthetic blockage (two ready examples or one you place), a real slowdown from the data, or normal traffic. Watch the static model, the node adapter and EWMA forecast live, with detector alarms and running errors. Unlike the other pages this one runs the model, so it needs the METR-LA data files and PyTorch. |
 
 ### Layout
 

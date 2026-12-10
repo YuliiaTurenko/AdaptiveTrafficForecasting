@@ -106,6 +106,7 @@ retuned for PEMS-BAY, neither method is at its best there.
 src/        data loading, Graph WaveNet wrapper, streaming replay, drift detection,
             online update policies, incident injection and mining, metrics
 scripts/    training, tuning on validation, test experiments, confidence intervals, plots
+app/        Streamlit dashboard: results pages and a live replay (python -m streamlit run app/Home.py)
 docs/       EXPERIMENTS.md (every experiment and decision), TEAM_UPDATE.md (team summary)
 results/    CSVs and figures; results/bay (PEMS-BAY), results/seeds (five METR-LA models)
 checkpoints/  trained weights: metr_exp1_best_2.74.pth (METR-LA), bay_exp1_best_1.59.pth (PEMS-BAY)
